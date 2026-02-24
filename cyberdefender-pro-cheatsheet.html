@@ -1,0 +1,1624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CyberDefender PRO Cheat Sheet</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Syne:wght@400;700;800&family=Inter:wght@300;400;500;600&display=swap');
+:root{
+  --bg:#07090f;--s1:#0d1018;--s2:#121720;--s3:#181e2a;--border:#1c2236;
+  --accent:#00cfff;--purple:#9f7aea;--green:#34d399;--amber:#fbbf24;
+  --red:#f87171;--pink:#f472b6;--teal:#2dd4bf;--orange:#fb923c;
+  --text:#e2e8f3;--muted:#4b5675;--muted2:#8892a4;
+  --code:#080c14;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-size:12.5px;line-height:1.7;}
+::-webkit-scrollbar{width:5px;height:5px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:#1c2236;border-radius:3px;}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:300;background:rgba(7,9,15,.97);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:9px 18px;display:flex;align-items:center;gap:5px;flex-wrap:wrap;}
+.brand{font-family:'Syne',sans-serif;font-weight:800;font-size:13px;color:var(--accent);margin-right:10px;white-space:nowrap;}
+nav a{color:var(--muted2);text-decoration:none;font-size:10px;font-weight:600;padding:3px 9px;border-radius:20px;border:1px solid var(--border);transition:all .18s;white-space:nowrap;text-transform:uppercase;letter-spacing:.4px;}
+nav a:hover{color:var(--accent);border-color:var(--accent);background:rgba(0,207,255,.06);}
+.ntag{margin-left:auto;font-size:9px;font-weight:800;padding:2px 8px;border-radius:4px;background:rgba(248,113,113,.15);color:var(--red);border:1px solid rgba(248,113,113,.3);}
+
+/* HERO */
+.hero{padding:50px 32px 34px;text-align:center;background:var(--bg);border-bottom:1px solid var(--border);position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 55% at 50% -5%,rgba(0,207,255,.09) 0%,transparent 65%),radial-gradient(ellipse 50% 45% at 85% 90%,rgba(159,122,234,.07) 0%,transparent 55%);}
+.hero-inner{position:relative;}
+.hero h1{font-family:'Syne',sans-serif;font-size:36px;font-weight:800;letter-spacing:-1.5px;line-height:1.1;}
+.hero h1 .a{color:var(--accent);}.hero h1 .b{color:var(--purple);}
+.hero p{color:var(--muted2);margin-top:9px;font-size:13px;}
+.htags{display:flex;gap:7px;justify-content:center;margin-top:16px;flex-wrap:wrap;}
+.htag{font-size:9.5px;font-weight:700;padding:3px 10px;border-radius:20px;letter-spacing:.5px;text-transform:uppercase;}
+.ht-b{background:rgba(0,207,255,.1);border:1px solid rgba(0,207,255,.3);color:var(--accent);}
+.ht-p{background:rgba(159,122,234,.1);border:1px solid rgba(159,122,234,.3);color:var(--purple);}
+.ht-g{background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.3);color:var(--green);}
+.ht-a{background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.3);color:var(--amber);}
+.ht-r{background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.3);color:var(--red);}
+.ht-pk{background:rgba(244,114,182,.1);border:1px solid rgba(244,114,182,.3);color:var(--pink);}
+
+/* LAYOUT */
+.wrap{max-width:1800px;margin:0 auto;padding:28px 18px;}
+.sec{margin-bottom:60px;}
+.sec-hdr{display:flex;align-items:center;gap:11px;margin-bottom:20px;padding-bottom:13px;border-bottom:2px solid var(--border);}
+.sec-hdr h2{font-family:'Syne',sans-serif;font-size:21px;font-weight:800;letter-spacing:-.4px;}
+.sic{font-size:23px;}
+.sbadge{font-size:9.5px;font-weight:700;padding:3px 9px;border-radius:5px;margin-left:auto;text-transform:uppercase;letter-spacing:.4px;}
+
+/* GRIDS */
+.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+.g13{display:grid;grid-template-columns:1fr 3fr;gap:14px;}
+.g31{display:grid;grid-template-columns:3fr 1fr;gap:14px;}
+.g12{display:grid;grid-template-columns:1fr 2fr;gap:14px;}
+.g21{display:grid;grid-template-columns:2fr 1fr;gap:14px;}
+.sp2{grid-column:span 2;}.sp3{grid-column:span 3;}
+@media(max-width:1300px){.g4,.g3{grid-template-columns:repeat(2,1fr);}.g13,.g31,.g12,.g21{grid-template-columns:1fr;}.sp2,.sp3{grid-column:span 1;}}
+@media(max-width:768px){.g2,.g3,.g4{grid-template-columns:1fr;}}
+
+/* CARDS */
+.card{background:var(--s1);border:1px solid var(--border);border-radius:10px;padding:15px;position:relative;overflow:hidden;}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;}
+.cb::before{background:linear-gradient(90deg,var(--accent),transparent);}
+.cp::before{background:linear-gradient(90deg,var(--purple),transparent);}
+.cg::before{background:linear-gradient(90deg,var(--green),transparent);}
+.ca::before{background:linear-gradient(90deg,var(--amber),transparent);}
+.cr::before{background:linear-gradient(90deg,var(--red),transparent);}
+.cpk::before{background:linear-gradient(90deg,var(--pink),transparent);}
+.ct::before{background:linear-gradient(90deg,var(--teal),transparent);}
+.co::before{background:linear-gradient(90deg,var(--orange),transparent);}
+.card h3{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.1px;margin-bottom:11px;}
+.h-b{color:var(--accent);}.h-p{color:var(--purple);}.h-g{color:var(--green);}
+.h-a{color:var(--amber);}.h-r{color:var(--red);}.h-pk{color:var(--pink);}
+.h-t{color:var(--teal);}.h-o{color:var(--orange);}
+
+/* THEORY BOX */
+.theory{background:var(--s2);border:1px solid var(--border);border-left:3px solid;border-radius:7px;padding:11px 14px;margin-bottom:12px;}
+.theory.tb{border-left-color:var(--accent);}
+.theory.tp{border-left-color:var(--purple);}
+.theory.tg{border-left-color:var(--green);}
+.theory.ta{border-left-color:var(--amber);}
+.theory.tr{border-left-color:var(--red);}
+.theory.tpk{border-left-color:var(--pink);}
+.theory.tt{border-left-color:var(--teal);}
+.theory-title{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;margin-bottom:4px;display:flex;align-items:center;gap:5px;}
+.theory-body{color:var(--muted2);font-size:11.5px;line-height:1.65;}
+.theory-body strong{color:var(--text);}
+
+/* SCENARIO BOX */
+.scenario{background:linear-gradient(135deg,var(--s2) 0%,var(--s3) 100%);border:1px solid var(--border);border-radius:8px;padding:12px 14px;margin:10px 0;}
+.scenario-hdr{display:flex;align-items:center;gap:7px;margin-bottom:8px;}
+.sc-icon{font-size:14px;}
+.sc-title{font-size:12px;font-weight:700;color:var(--text);}
+.sc-badge{font-size:9px;font-weight:800;padding:2px 7px;border-radius:3px;text-transform:uppercase;margin-left:auto;}
+.scr{background:rgba(248,113,113,.15);color:var(--red);border:1px solid rgba(248,113,113,.3);}
+.sca{background:rgba(251,191,36,.15);color:var(--amber);border:1px solid rgba(251,191,36,.3);}
+.scb{background:rgba(0,207,255,.15);color:var(--accent);border:1px solid rgba(0,207,255,.3);}
+.scg{background:rgba(52,211,153,.15);color:var(--green);border:1px solid rgba(52,211,153,.3);}
+.scenario-body{color:var(--muted2);font-size:11px;line-height:1.6;}
+.scenario-body strong{color:var(--text);}
+
+/* CMD BLOCKS */
+code{font-family:'JetBrains Mono',monospace;font-size:10.5px;}
+.cmd-row{margin:6px 0;}
+.cmd-block{background:var(--code);border:1px solid var(--border);border-radius:7px;padding:9px 12px;border-left:2px solid var(--border);position:relative;}
+.cmd-block.bb{border-left-color:var(--accent);}
+.cmd-block.bp{border-left-color:var(--purple);}
+.cmd-block.bg{border-left-color:var(--green);}
+.cmd-block.ba{border-left-color:var(--amber);}
+.cmd-block.br{border-left-color:var(--red);}
+.cmd-block.bpk{border-left-color:var(--pink);}
+.cmd-block.bt{border-left-color:var(--teal);}
+.cmd{color:#7dd3fc;display:block;white-space:pre-wrap;word-break:break-all;}
+.comment{color:var(--muted);font-size:9.5px;display:block;margin-top:3px;font-family:'Inter',sans-serif;}
+
+/* LABELS */
+.lbl{font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;padding:1px 7px;border-radius:3px;margin-bottom:4px;display:inline-block;}
+.l-cmd{background:rgba(59,130,246,.2);color:#93c5fd;}
+.l-ps{background:rgba(159,122,234,.2);color:#c4b5fd;}
+.l-bash{background:rgba(52,211,153,.2);color:#6ee7b7;}
+.l-az{background:rgba(0,207,255,.2);color:var(--accent);}
+.l-gui{background:rgba(251,191,36,.18);color:#fde68a;}
+.l-kql{background:rgba(244,114,182,.2);color:#fbcfe8;}
+.l-warn{background:rgba(248,113,113,.2);color:#fca5a5;}
+.l-tip{background:rgba(52,211,153,.1);color:var(--green);border:1px solid rgba(52,211,153,.25);}
+
+/* GUI PATH */
+.gui{background:rgba(251,191,36,.05);border:1px solid rgba(251,191,36,.2);border-radius:6px;padding:7px 12px;margin:5px 0;font-size:11px;display:flex;align-items:flex-start;gap:6px;}
+.gui-icon{color:var(--amber);flex-shrink:0;margin-top:1px;}
+.gui code{color:var(--amber);background:rgba(251,191,36,.1);padding:1px 5px;border-radius:3px;}
+.arr{color:var(--muted);margin:0 3px;}
+
+/* STEP ROW */
+.srow{display:flex;align-items:flex-start;gap:7px;margin:5px 0;}
+.snum{display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;border-radius:50%;font-size:9px;font-weight:800;flex-shrink:0;margin-top:1px;}
+.sb{background:rgba(0,207,255,.15);color:var(--accent);border:1px solid rgba(0,207,255,.3);}
+.sg{background:rgba(52,211,153,.15);color:var(--green);border:1px solid rgba(52,211,153,.3);}
+.sp{background:rgba(159,122,234,.15);color:var(--purple);border:1px solid rgba(159,122,234,.3);}
+.sa{background:rgba(251,191,36,.15);color:var(--amber);border:1px solid rgba(251,191,36,.3);}
+.sr{background:rgba(248,113,113,.15);color:var(--red);border:1px solid rgba(248,113,113,.3);}
+.scnt{flex:1;}
+
+/* ALERT */
+.alert{border-radius:8px;padding:10px 14px;margin-bottom:12px;display:flex;align-items:flex-start;gap:9px;font-size:11.5px;}
+.alert-i{font-size:14px;flex-shrink:0;}
+.ab{background:rgba(0,207,255,.07);border:1px solid rgba(0,207,255,.2);}
+.aa{background:rgba(251,191,36,.07);border:1px solid rgba(251,191,36,.2);}
+.ar{background:rgba(248,113,113,.07);border:1px solid rgba(248,113,113,.2);}
+.ag{background:rgba(52,211,153,.07);border:1px solid rgba(52,211,153,.2);}
+.ap{background:rgba(159,122,234,.07);border:1px solid rgba(159,122,234,.2);}
+.alert strong{color:var(--text);}
+
+/* TABLES */
+table{width:100%;border-collapse:collapse;font-size:11px;}
+th{background:var(--s2);color:var(--muted2);font-weight:700;text-transform:uppercase;font-size:9.5px;letter-spacing:.5px;padding:8px 10px;text-align:left;border-bottom:1px solid var(--border);}
+td{padding:7px 10px;border-bottom:1px solid rgba(28,34,54,.5);vertical-align:top;line-height:1.55;}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:rgba(255,255,255,.015);}
+td code{color:var(--green);background:rgba(52,211,153,.07);padding:1px 5px;border-radius:3px;}
+.tb{color:var(--accent);}.tg{color:var(--green);}.ta{color:var(--amber);}.tr{color:var(--red);}.tp{color:var(--purple);}
+.tm{color:var(--muted2);font-size:10.5px;}
+
+/* DIVIDER */
+.div{height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);margin:14px 0;}
+
+/* DEF BOX inline */
+.defbox{display:inline-flex;align-items:center;gap:4px;background:var(--s3);border:1px solid var(--border);border-radius:4px;padding:2px 8px;font-size:10px;color:var(--muted2);margin:2px 0;}
+.defbox strong{color:var(--text);}
+
+/* PILL */
+.pill{font-size:9px;font-weight:700;padding:1px 7px;border-radius:10px;display:inline-block;margin:1px;}
+.pl-b{background:rgba(0,207,255,.12);color:var(--accent);}
+.pl-g{background:rgba(52,211,153,.12);color:var(--green);}
+.pl-r{background:rgba(248,113,113,.12);color:var(--red);}
+.pl-a{background:rgba(251,191,36,.12);color:var(--amber);}
+.pl-p{background:rgba(159,122,234,.12);color:var(--purple);}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="brand">🛡 CyberDefender PRO</div>
+  <a href="#networking">🌐 Networking</a>
+  <a href="#windows">🪟 Windows</a>
+  <a href="#linux">🐧 Linux</a>
+  <a href="#azure">☁️ Azure</a>
+  <a href="#exchange">📧 Exchange</a>
+  <a href="#defender">🛡 Defender</a>
+  <a href="#kql">🔍 KQL</a>
+  <a href="#scenarios">⚡ Scenarios</a>
+  <span class="ntag">#CyberDefender</span>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+<div class="hero-inner">
+  <h1>CyberDefender <span class="a">PRO</span> <span class="b">Master Sheet</span></h1>
+  <p>Theory · Definitions · Real Scenarios · CLI Commands · PowerShell · Terminal · GUI Paths — All in One</p>
+  <div class="htags">
+    <span class="htag ht-b">🌐 Networking & TCP/IP</span>
+    <span class="htag ht-r">🪟 Windows Admin</span>
+    <span class="htag ht-g">🐧 Linux Admin</span>
+    <span class="htag ht-b">☁️ Azure Cloud</span>
+    <span class="htag ht-p">📧 Exchange M365</span>
+    <span class="htag ht-a">🛡 Defender EDR</span>
+    <span class="htag ht-pk">⚡ Live Scenarios</span>
+    <span class="htag ht-g">🔍 KQL Queries</span>
+  </div>
+</div>
+</div>
+
+<div class="wrap">
+
+<!-- ═══════════════════════════════════════════
+     1. NETWORKING
+═══════════════════════════════════════════ -->
+<div class="sec" id="networking">
+<div class="sec-hdr">
+  <span class="sic">🌐</span>
+  <h2>Networking — Theory, Concepts & Troubleshooting</h2>
+  <span class="sbadge ht-b">TCP/IP · DNS · DHCP · VPN · Ports · OSI</span>
+</div>
+
+<!-- Theory -->
+<div class="g2" style="margin-bottom:14px;">
+  <div class="theory tb">
+    <div class="theory-title" style="color:var(--accent);">📖 What is Networking? (Core Theory)</div>
+    <div class="theory-body">
+      Networking is the practice of <strong>connecting computers and devices</strong> to share data. Every communication follows the <strong>OSI 7-Layer Model</strong> — a framework that breaks communication into layers, each with its own role. Troubleshooting always goes <strong>bottom-up</strong> (Physical first, Application last).
+      <br><br>
+      The <strong>TCP/IP stack</strong> is the real-world implementation: IP handles addressing (Layer 3), TCP ensures reliable delivery (Layer 4), and DNS translates names to IPs (Layer 7). When "nothing works," you're almost always dealing with a broken layer somewhere between 1 and 7.
+    </div>
+  </div>
+  <div class="theory tb">
+    <div class="theory-title" style="color:var(--accent);">🔑 Key Protocols You Must Know</div>
+    <div class="theory-body">
+      <strong>DHCP</strong> — Auto-assigns IP, gateway, DNS to devices. Without it, devices get 169.254.x.x (APIPA).<br>
+      <strong>DNS</strong> — Translates domain names → IPs. Everything breaks if DNS fails.<br>
+      <strong>ARP</strong> — Maps IP → MAC for local delivery. Vulnerability: ARP poisoning (MITM).<br>
+      <strong>NAT</strong> — Translates private IPs → public IPs for internet access.<br>
+      <strong>TLS</strong> — Encrypts data in transit. Powers HTTPS, SMTPS, LDAPS.<br>
+      <strong>ICMP</strong> — Used by ping/tracert. Firewalls often block it — timeout ≠ host is down.
+    </div>
+  </div>
+</div>
+
+<!-- OSI -->
+<div class="card cb" style="margin-bottom:14px;">
+  <h3 class="h-b">OSI Model — Layer by Layer (Troubleshoot Bottom to Top)</h3>
+  <table>
+    <tr><th>#</th><th>Layer</th><th>Protocol/Device</th><th>What Can Break</th><th>CMD/Tool to Check</th><th>GUI Check</th></tr>
+    <tr><td class="tb">7</td><td><strong>Application</strong></td><td>HTTP, SMTP, DNS, FTP</td><td>App misconfigured, wrong port, bad auth</td><td><code>curl, nslookup, telnet host 80</code></td><td>Browser → F12 → Network tab</td></tr>
+    <tr><td class="tb">6</td><td><strong>Presentation</strong></td><td>SSL/TLS, encoding</td><td>Expired cert, cipher mismatch, bad encoding</td><td><code>openssl s_client -connect host:443</code></td><td>Browser padlock → Certificate details</td></tr>
+    <tr><td class="tb">5</td><td><strong>Session</strong></td><td>NetBIOS, RPC, SMB</td><td>Session timeout, auth failure</td><td><code>netstat -an</code></td><td>Event Viewer → Security (4625, 4624)</td></tr>
+    <tr><td class="ta">4</td><td><strong>Transport</strong></td><td>TCP, UDP, Ports</td><td>Port blocked, service not listening</td><td><code>Test-NetConnection host -Port 443</code></td><td>Resource Monitor → Network → Listening Ports</td></tr>
+    <tr><td class="ta">3</td><td><strong>Network</strong></td><td>IP, Router, ICMP</td><td>Wrong subnet, no route, firewall drops</td><td><code>ping, tracert, route print</code></td><td>Network adapter → Details → IPv4 route</td></tr>
+    <tr><td class="tr">2</td><td><strong>Data Link</strong></td><td>MAC, Switch, ARP</td><td>ARP failure, VLAN mismatch, duplex mismatch</td><td><code>arp -a, netstat -e</code></td><td>Device Manager → NIC → Status</td></tr>
+    <tr><td class="tr">1</td><td><strong>Physical</strong></td><td>Cable, NIC, Hub, Wi-Fi</td><td>Unplugged cable, bad NIC, no link light</td><td><code>ipconfig /all</code> — check Media State</td><td>Settings → Network → Adapter status</td></tr>
+  </table>
+</div>
+
+<!-- DHCP & DNS Definitions -->
+<div class="g4" style="margin-bottom:14px;">
+  <div class="card cb">
+    <h3 class="h-b">📖 DHCP — Defined</h3>
+    <div class="theory tb" style="margin-bottom:0;">
+      <div class="theory-body"><strong>Dynamic Host Configuration Protocol.</strong> A server automatically assigns IP address, subnet mask, default gateway, and DNS server to each device. Lease-based — IPs are borrowed for a time. When lease expires or is released, IP returns to pool.<br><br><strong>APIPA (169.254.x.x)</strong> = the device couldn't reach a DHCP server and self-assigned a link-local address. Device can talk to other APIPA devices but NOT the internet.</div>
+    </div>
+  </div>
+  <div class="card cb">
+    <h3 class="h-b">📖 DNS — Defined</h3>
+    <div class="theory tb" style="margin-bottom:0;">
+      <div class="theory-body"><strong>Domain Name System.</strong> The "phone book of the internet." Translates human-readable names (google.com) to IPs (142.250.x.x). <strong>Hierarchy:</strong> Root → TLD (.com) → Authoritative NS → your record.<br><br><strong>Records:</strong> A (IPv4), AAAA (IPv6), MX (mail), CNAME (alias), TXT (SPF/DKIM), PTR (reverse lookup). TTL controls how long records are cached.</div>
+    </div>
+  </div>
+  <div class="card cg">
+    <h3 class="h-g">📖 NAT & Routing — Defined</h3>
+    <div class="theory tg" style="margin-bottom:0;">
+      <div class="theory-body"><strong>Network Address Translation.</strong> Router rewrites private IPs (10.x, 172.x, 192.168.x) to one public IP. Enables internet access without public IPs per device.<br><br><strong>Routing</strong> = deciding where to send packets. Default route (0.0.0.0/0) = "send everything I don't know to the gateway." Static routes = manual. Dynamic = BGP/OSPF.</div>
+    </div>
+  </div>
+  <div class="card ca">
+    <h3 class="h-a">📖 VPN — Defined</h3>
+    <div class="theory ta" style="margin-bottom:0;">
+      <div class="theory-body"><strong>Virtual Private Network.</strong> Creates an encrypted tunnel over the internet to a private network. Split-tunnel = only corporate traffic goes through VPN, internet bypasses. Full-tunnel = ALL traffic goes through VPN.<br><br><strong>Common issues:</strong> DNS not resolving over VPN (DNS suffix missing), routes not injected (split-tunnel config), firewall at destination blocking traffic.</div>
+    </div>
+  </div>
+</div>
+
+<!-- No Internet Troubleshoot -->
+<div class="g3" style="margin-bottom:14px;">
+  <div class="card cb">
+    <h3 class="h-b">🔴 No Internet / Website Unreachable</h3>
+    <div class="scenario">
+      <div class="scenario-hdr"><span class="sc-icon">👤</span><div class="sc-title">Real Scenario</div><span class="sc-badge sca">COMMON</span></div>
+      <div class="scenario-body">User calls: <strong>"I can't load any websites."</strong> They're in the office on Ethernet. Worked fine yesterday. You check — their IP is 169.254.44.12. DHCP scope on the server is exhausted (200/200 leases used). Other users joining the network are also failing.</div>
+    </div>
+    <div class="lbl l-cmd">CMD — Work in Order</div>
+    <div class="srow"><span class="snum sb">1</span><div class="scnt">
+      <div class="cmd-block bb"><code class="cmd">ping 127.0.0.1</code><span class="comment">✅ Reply = TCP/IP stack OK. ❌ Timeout = driver issue</span></div>
+      <div class="gui">🖱 <strong>GUI:</strong> Settings <span class="arr">→</span> Network & Internet <span class="arr">→</span> check adapter status</div>
+    </div></div>
+    <div class="srow"><span class="snum sb">2</span><div class="scnt">
+      <div class="cmd-block bb"><code class="cmd">ipconfig /all</code><span class="comment">169.254.x.x = DHCP failed (APIPA). Check Default Gateway field</span></div>
+      <div class="gui">🖱 <strong>GUI:</strong> Right-click network icon <span class="arr">→</span> Network & Internet Settings <span class="arr">→</span> Adapter options <span class="arr">→</span> Status</div>
+    </div></div>
+    <div class="srow"><span class="snum sb">3</span><div class="scnt">
+      <div class="cmd-block bb"><code class="cmd">ping [Default Gateway IP]</code><span class="comment">✅ Reply = LAN working. ❌ Timeout = Layer 2/3 issue</span></div>
+    </div></div>
+    <div class="srow"><span class="snum sb">4</span><div class="scnt">
+      <div class="cmd-block bb"><code class="cmd">ping 8.8.8.8</code><span class="comment">✅ Internet reachable → issue is DNS. ❌ = routing/FW problem</span></div>
+    </div></div>
+    <div class="srow"><span class="snum sb">5</span><div class="scnt">
+      <div class="cmd-block bb"><code class="cmd">ping google.com</code><span class="comment">Fails but 8.8.8.8 works = pure DNS problem. See below.</span></div>
+    </div></div>
+    <div class="srow"><span class="snum sb">6</span><div class="scnt">
+      <div class="cmd-block bb"><code class="cmd">tracert 8.8.8.8</code><span class="comment">First * = that router blocks ICMP (normal). Multiple *s = packet drop</span></div>
+    </div></div>
+    <div class="srow"><span class="snum sb">7</span><div class="scnt">
+      <div class="lbl l-warn">LAST RESORT</div>
+      <div class="cmd-block br"><code class="cmd">netsh winsock reset
+netsh int ip reset</code><span class="comment">Resets entire TCP/IP stack. Requires reboot.</span></div>
+    </div></div>
+  </div>
+
+  <div class="card ca">
+    <h3 class="h-a">🔁 DHCP Fails / 169.254.x.x</h3>
+    <div class="scenario">
+      <div class="scenario-hdr"><span class="sc-icon">🏢</span><div class="sc-title">Real Scenario</div><span class="sc-badge sca">MEDIUM</span></div>
+      <div class="scenario-body">30 users in a branch office suddenly get 169.254.x.x. DHCP server is in HQ connected via WAN. WAN link went down for 10 minutes then came back, but leases didn't renew. Rogue switch was accidentally plugged in, causing a loop that flooded the network.</div>
+    </div>
+    <div class="lbl l-cmd">CMD Admin</div>
+    <div class="srow"><span class="snum sa">1</span><div class="scnt">
+      <div class="cmd-block ba"><code class="cmd">ipconfig /release</code><span class="comment">Drop the stale/expired DHCP lease first</span></div>
+    </div></div>
+    <div class="srow"><span class="snum sa">2</span><div class="scnt">
+      <div class="cmd-block ba"><code class="cmd">ipconfig /renew</code><span class="comment">Request new IP. Error = DHCP server unreachable</span></div>
+      <div class="gui">🖱 <strong>GUI:</strong> Settings <span class="arr">→</span> Network <span class="arr">→</span> Adapter <span class="arr">→</span> <code>Disable</code> then <code>Enable</code> (re-triggers DHCP)</div>
+    </div></div>
+    <div class="srow"><span class="snum sa">3</span><div class="scnt">
+      <div class="lbl l-ps">PowerShell Admin</div>
+      <div class="cmd-block bp"><code class="cmd">Get-Service Dhcp | Restart-Service</code><span class="comment">Restart DHCP client if it hung. Common fix.</span></div>
+      <div class="gui">🖱 <strong>GUI:</strong> services.msc <span class="arr">→</span> DHCP Client <span class="arr">→</span> Restart</div>
+    </div></div>
+    <div class="srow"><span class="snum sa">4</span><div class="scnt">
+      <div class="cmd-block ba"><code class="cmd">netsh interface set interface "Ethernet" admin=disable
+netsh interface set interface "Ethernet" admin=enable</code><span class="comment">Force NIC reset → re-triggers discovery</span></div>
+    </div></div>
+    <div class="srow"><span class="snum sa">5</span><div class="scnt">
+      <div class="lbl l-ps">On DHCP Server (PS)</div>
+      <div class="cmd-block bp"><code class="cmd">Get-DhcpServerv4Scope -ComputerName dhcpsrv
+Get-DhcpServerv4Statistics -ComputerName dhcpsrv</code><span class="comment">Check scope is active, not exhausted (InUse vs Available)</span></div>
+      <div class="gui">🖱 <strong>GUI:</strong> Server Manager <span class="arr">→</span> Tools <span class="arr">→</span> DHCP <span class="arr">→</span> IPv4 <span class="arr">→</span> Scope <span class="arr">→</span> Address Pool &amp; Leases</div>
+    </div></div>
+
+    <div class="div"></div>
+    <h3 class="h-a">🐌 Slow Network / Packet Loss</h3>
+    <div class="lbl l-cmd">CMD</div>
+    <div class="cmd-block ba"><code class="cmd">ping -t 8.8.8.8</code><span class="comment">Continuous. Watch RTT variance (jitter) and % loss. Normal &lt;5ms LAN</span></div>
+    <div class="cmd-block ba"><code class="cmd">pathping 8.8.8.8</code><span class="comment">100 pings per hop. Shows exact hop with % packet loss</span></div>
+    <div class="cmd-block ba"><code class="cmd">ping -l 1472 -f 8.8.8.8</code><span class="comment">MTU test (DF bit set). Fails = fragmentation → slow. Try 1400, 1350</span></div>
+    <div class="cmd-block ba"><code class="cmd">netstat -e</code><span class="comment">High errors/discards = duplex mismatch or bad cable</span></div>
+    <div class="lbl l-ps">PowerShell</div>
+    <div class="cmd-block bp"><code class="cmd">netsh int tcp set global autotuninglevel=disabled</code><span class="comment">Fix slow transfers behind restrictive proxies/firewalls</span></div>
+    <div class="gui">🖱 <strong>GUI:</strong> Resource Monitor <span class="arr">→</span> Network tab <span class="arr">→</span> Sent/Received Bytes & TCP Connections</div>
+  </div>
+
+  <div class="card cg">
+    <h3 class="h-g">🔌 Port Blocked / Service Unreachable</h3>
+    <div class="scenario">
+      <div class="scenario-hdr"><span class="sc-icon">🔒</span><div class="sc-title">Real Scenario</div><span class="sc-badge sca">COMMON</span></div>
+      <div class="scenario-body">Dev team deploys new app on port 8443. Users get "Connection refused." You run Test-NetConnection — TcpTestSucceeded: False. netstat shows nothing listening on 8443. The service failed to start because the config file had a typo in the port number.</div>
+    </div>
+    <div class="lbl l-ps">PowerShell</div>
+    <div class="cmd-block bg"><code class="cmd">Test-NetConnection host -Port 443</code><span class="comment">TcpTestSucceeded: True = port open. False = blocked or service down</span></div>
+    <div class="cmd-block bg"><code class="cmd">netstat -an | findstr :443</code><span class="comment">0.0.0.0:443 LISTENING = service up. Not listed = service not running</span></div>
+    <div class="cmd-block bg"><code class="cmd">netsh advfirewall firewall show rule name=all | findstr "443"</code><span class="comment">Verify allow rule exists. Missing = Windows FW is blocking</span></div>
+    <div class="lbl l-warn">Test Only — Re-enable after!</div>
+    <div class="cmd-block br"><code class="cmd">netsh advfirewall set allprofiles state off</code><span class="comment">Disable FW temporarily. Port works now = FW is culprit. Re-enable!</span></div>
+    <div class="gui">🖱 <strong>GUI:</strong> Windows Defender Firewall <span class="arr">→</span> Advanced Settings <span class="arr">→</span> Inbound Rules <span class="arr">→</span> New Rule <span class="arr">→</span> Port</div>
+    <div class="cmd-block bg"><code class="cmd">tracert host</code><span class="comment">Reaches destination but port fails = app/firewall issue at endpoint</span></div>
+
+    <div class="div"></div>
+    <h3 class="h-g">🔴 DNS Resolution Failing</h3>
+    <div class="cmd-block bg"><code class="cmd">ipconfig /flushdns</code><span class="comment">Clear all cached DNS entries — force fresh lookup</span></div>
+    <div class="cmd-block bg"><code class="cmd">nslookup domain.com 8.8.8.8</code><span class="comment">Resolves with 8.8.8.8 but not default DNS = internal DNS is broken</span></div>
+    <div class="lbl l-ps">PowerShell</div>
+    <div class="cmd-block bp"><code class="cmd">Resolve-DnsName domain.com -Server 8.8.8.8 -Type A</code><span class="comment">Full detail: TTL, record type, resolution chain</span></div>
+    <div class="cmd-block bp"><code class="cmd">ipconfig /registerdns</code><span class="comment">Re-register machine's DNS A/PTR records with AD DNS</span></div>
+    <div class="gui">🖱 <strong>GUI:</strong> NIC Properties <span class="arr">→</span> IPv4 <span class="arr">→</span> DNS Servers (verify pointing at internal DNS, not 8.8.8.8)</div>
+  </div>
+</div>
+
+<!-- Ports Table -->
+<div class="card cb">
+  <h3 class="h-b">Critical Ports Reference — Know These by Heart</h3>
+  <table>
+    <tr><th>Port</th><th>Protocol</th><th>Use Case</th><th>Test Command</th><th>Common Issue</th></tr>
+    <tr><td><code>22</code></td><td class="tg">SSH</td><td>Secure shell to Linux/network devices</td><td><code>Test-NetConnection host -Port 22</code></td><td>Key auth failure, AllowUsers config, ufw blocking</td></tr>
+    <tr><td><code>25</code></td><td class="ta">SMTP</td><td>Mail server to mail server (often blocked by ISP)</td><td><code>telnet mailserver 25</code></td><td>ISP blocks port 25 outbound to prevent spam</td></tr>
+    <tr><td><code>53</code></td><td class="tb">DNS</td><td>Name resolution (UDP for queries, TCP for zone transfers)</td><td><code>nslookup domain.com serverIP</code></td><td>UDP fragmentation, firewall blocks TCP/53</td></tr>
+    <tr><td><code>80/443</code></td><td class="tg">HTTP/S</td><td>Web traffic (443=encrypted with TLS)</td><td><code>curl -v https://domain.com</code></td><td>Expired TLS cert, wrong SNI, cipher mismatch</td></tr>
+    <tr><td><code>389/636</code></td><td class="tp">LDAP/LDAPS</td><td>Active Directory authentication &amp; queries</td><td><code>Test-NetConnection DC -Port 389</code></td><td>LDAPS cert expired, firewall blocks 636</td></tr>
+    <tr><td><code>445</code></td><td class="ta">SMB</td><td>Windows file shares, AD replication, GPO delivery</td><td><code>Test-NetConnection DC -Port 445</code></td><td>Ransomware spreads via SMB — monitor closely</td></tr>
+    <tr><td><code>3389</code></td><td class="tr">RDP</td><td>Windows Remote Desktop</td><td><code>Test-NetConnection host -Port 3389</code></td><td>NSG blocking, RDP service off, NLA issues</td></tr>
+    <tr><td><code>587</code></td><td class="tg">SMTP/TLS</td><td>Email submission (client → mail server)</td><td><code>Test-NetConnection smtp.office365.com -Port 587</code></td><td>Most M365 mail client issues use 587</td></tr>
+    <tr><td><code>5985</code></td><td class="tp">WinRM</td><td>PowerShell remoting (HTTP)</td><td><code>Test-NetConnection host -Port 5985</code></td><td>WinRM not enabled, firewall blocks, TrustedHosts</td></tr>
+    <tr><td><code>443</code></td><td class="tg">HTTPS/MDE</td><td>MDE agent communication to cloud</td><td><code>Test-NetConnection winatp-gw-eus.microsoft.com -Port 443</code></td><td>Proxy not configured for MDE, SSL inspection breaking TLS</td></tr>
+  </table>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     2. WINDOWS ADMIN
+═══════════════════════════════════════════ -->
+<div class="sec" id="windows">
+<div class="sec-hdr">
+  <span class="sic">🪟</span>
+  <h2>Windows Admin — Theory, Commands & Troubleshooting</h2>
+  <span class="sbadge ht-r">Performance · Events · Auth · Registry · Services · Security</span>
+</div>
+
+<div class="g2" style="margin-bottom:14px;">
+  <div class="theory tr">
+    <div class="theory-title" style="color:var(--red);">📖 Windows Architecture — What You Must Know</div>
+    <div class="theory-body">
+      Windows runs on a <strong>kernel/user space split</strong>. User apps run in user space (Ring 3). Kernel, drivers, and hardware access run in kernel space (Ring 0). BSoDs happen when kernel-space code crashes (usually bad drivers).<br><br>
+      <strong>Active Directory (AD)</strong> — The central authentication and authorization system. Uses <strong>Kerberos</strong> (tickets) and <strong>LDAP</strong> (directory queries). Every domain-joined machine trusts the Domain Controller (DC).<br><br>
+      <strong>Registry</strong> — Central config database. HKLM=machine-wide, HKCU=current user. Malware loves <code>HKLM\...\CurrentVersion\Run</code> for persistence.<br><br>
+      <strong>Event Viewer</strong> — The single most important diagnostic tool. System=hardware/OS, Application=app errors, Security=auth/access events.
+    </div>
+  </div>
+  <div class="theory tr">
+    <div class="theory-title" style="color:var(--red);">🔑 Windows Services Architecture</div>
+    <div class="theory-body">
+      <strong>Services</strong> run in the background without a UI. Each has: a <em>binary path</em> (the .exe), an <em>account</em> it runs as (SYSTEM, Network Service, custom), and <em>dependencies</em> (other services it needs first).<br><br>
+      <strong>svchost.exe</strong> — A generic host process that groups multiple services. One svchost can run 10+ services. Use <code>tasklist /svc</code> to see which services are inside each svchost PID.<br><br>
+      <strong>Service failure modes:</strong> Account password changed → service can't authenticate. Dependency service stopped → this service won't start. Config file corrupted → service errors on load. Missing DLL → binary fails.
+    </div>
+  </div>
+</div>
+
+<div class="g3" style="margin-bottom:14px;">
+  <div class="card cr">
+    <h3 class="h-r">🐌 High CPU / RAM / Slow Performance</h3>
+    <div class="scenario">
+      <div class="scenario-hdr"><span class="sc-icon">💻</span><div class="sc-title">Real Scenario</div><span class="sc-badge sca">COMMON</span></div>
+      <div class="scenario-body">User's Windows 11 laptop is at 98% CPU. Task Manager shows <strong>svchost.exe (netsvcs)</strong> consuming 70% CPU. Turns out Windows Update is downloading a large update during business hours while the user is on a video call. Solution: reschedule WU active hours.</div>
+    </div>
+    <div class="lbl l-ps">PowerShell Admin</div>
+    <div class="cmd-block br"><code class="cmd">Get-Process | Sort-Object CPU -Desc | Select -First 15</code><span class="comment">Top CPU consumers. Note PID for deeper investigation</span></div>
+    <div class="cmd-block br"><code class="cmd">Get-Process | Sort-Object WorkingSet -Desc | Select -First 10</code><span class="comment">Top RAM. WorkingSet = actual physical RAM used</span></div>
+    <div class="cmd-block br"><code class="cmd">tasklist /svc | findstr [PID]</code><span class="comment">Find which services are hidden inside a svchost PID</span></div>
+    <div class="cmd-block br"><code class="cmd">Get-Process | Where {$_.CPU -gt 50} | Select Name,Id,CPU,WorkingSet</code><span class="comment">Filter processes consuming over 50 CPU seconds</span></div>
+    <div class="gui">🖱 <strong>GUI:</strong> Task Manager (Ctrl+Shift+Esc) <span class="arr">→</span> Details tab <span class="arr">→</span> Right-click column <span class="arr">→</span> Add CPU Time</div>
+    <div class="gui">🖱 <strong>GUI:</strong> Resource Monitor (resmon.exe) <span class="arr">→</span> CPU tab <span class="arr">→</span> Associated Handles</div>
+    <div class="cmd-block br"><code class="cmd">powercfg /energy</code><span class="comment">60-sec performance report → C:\Windows\system32\energy-report.html</span></div>
+  </div>
+
+  <div class="card ca">
+    <h3 class="h-a">💾 Disk Full / Low Space</h3>
+    <div class="scenario">
+      <div class="scenario-hdr"><span class="sc-icon">💽</span><div class="sc-title">Real Scenario</div><span class="sc-badge sca">COMMON</span></div>
+      <div class="scenario-body">Server C: drive hits 100%. App starts crashing. Logs show "write failed." Investigation finds <code>C:\Windows\SoftwareDistribution\Download</code> has 40GB of Windows Update cache that was never cleaned. Also 15GB of IIS logs in <code>C:\inetpub\logs</code>.</div>
+    </div>
+    <div class="lbl l-ps">PowerShell</div>
+    <div class="cmd-block ba"><code class="cmd">Get-PSDrive C | Select Used,Free</code><span class="comment">Quick used/free space check on C:</span></div>
+    <div class="cmd-block ba"><code class="cmd">Get-ChildItem C:\ -Recurse -ErrorAction SilentlyContinue | Sort Length -Desc | Select -First 20 FullName,@{N='MB';E={[math]::Round($_.Length/1MB,1)}}</code><span class="comment">Top 20 largest files with MB size</span></div>
+    <div class="cmd-block ba"><code class="cmd">vssadmin list shadowstorage</code><span class="comment">Shadow copies often consume huge space — review before deleting</span></div>
+    <div class="lbl l-cmd">CMD Admin</div>
+    <div class="cmd-block ba"><code class="cmd">cleanmgr /sagerun:1</code><span class="comment">Disk Cleanup — removes temp files, recycle bin, old update files</span></div>
+    <div class="cmd-block ba"><code class="cmd">dism /online /cleanup-image /spsuperseded</code><span class="comment">Remove old SP backup files. Irreversible. Can free 5-15GB.</span></div>
+    <div class="cmd-block ba"><code class="cmd">Remove-Item C:\Windows\Temp\* -Recurse -Force -ErrorAction SilentlyContinue</code><span class="comment">Safe to clear entirely — temp files only</span></div>
+    <div class="gui">🖱 <strong>GUI:</strong> Settings <span class="arr">→</span> System <span class="arr">→</span> Storage <span class="arr">→</span> Temporary Files <span class="arr">→</span> Remove files</div>
+    <div class="gui">🖱 <strong>GUI:</strong> Right-click C: <span class="arr">→</span> Properties <span class="arr">→</span> Disk Cleanup <span class="arr">→</span> Clean up system files</div>
+  </div>
+
+  <div class="card cp">
+    <h3 class="h-p">🔄 Windows Update Failing</h3>
+    <div class="scenario">
+      <div class="scenario-hdr"><span class="sc-icon">🔄</span><div class="sc-title">Real Scenario</div><span class="sc-badge sca">COMMON</span></div>
+      <div class="scenario-body">Corporate PC shows "0x80070057" update error. Updates haven't worked in 3 months. The <code>SoftwareDistribution</code> folder is corrupted after a sudden power loss mid-download. Full WU component reset resolves it.</div>
+    </div>
+    <div class="lbl l-cmd">CMD Admin — Run in Order</div>
+    <div class="cmd-block bp"><code class="cmd">net stop wuauserv && net stop cryptSvc && net stop bits && net stop msiserver</code><span class="comment">Step 1: Stop all WU-related services before clearing cache</span></div>
+    <div class="cmd-block bp"><code class="cmd">ren C:\Windows\SoftwareDistribution SoftwareDistribution.old
+ren C:\Windows\System32\catroot2 catroot2.old</code><span class="comment">Step 2: Rename caches — WU rebuilds them fresh</span></div>
+    <div class="cmd-block bp"><code class="cmd">net start wuauserv && net start cryptSvc && net start bits && net start msiserver</code><span class="comment">Step 3: Restart services</span></div>
+    <div class="cmd-block bp"><code class="cmd">sfc /scannow</code><span class="comment">Step 4: Fix corrupted system files blocking updates</span></div>
+    <div class="cmd-block bp"><code class="cmd">dism /online /cleanup-image /restorehealth</code><span class="comment">Step 5: Fix component store. Requires internet for source files.</span></div>
+    <div class="cmd-block bp"><code class="cmd">wuauclt /detectnow && UsoClient StartScan</code><span class="comment">Step 6: Force immediate update scan after reset</span></div>
+    <div class="gui">🖱 <strong>GUI:</strong> Settings <span class="arr">→</span> Windows Update <span class="arr">→</span> Troubleshoot <span class="arr">→</span> Windows Update troubleshooter</div>
+    <div class="gui">🖱 <strong>GUI:</strong> Settings <span class="arr">→</span> Windows Update <span class="arr">→</span> Advanced <span class="arr">→</span> Active hours (fix scan timing)</div>
+  </div>
+</div>
+
+<div class="g3" style="margin-bottom:14px;">
+  <div class="card cr">
+    <h3 class="h-r">💀 BSOD / System Crash</h3>
+    <div class="scenario">
+      <div class="scenario-hdr"><span class="sc-icon">💥</span><div class="sc-title">Real Scenario</div><span class="sc-badge scr">URGENT</span></div>
+      <div class="scenario-body">Finance server BSODs daily with stop code <strong>0x0000007E (SYSTEM_THREAD_EXCEPTION)</strong>. Minidump analysis in WinDbg reveals a third-party antivirus driver <code>avgntflt.sys</code> crashing. Updating the AV engine resolves the crashes.</div>
+    </div>
+    <div class="lbl l-ps">PowerShell</div>
+    <div class="cmd-block br"><code class="cmd">Get-WinEvent -FilterHashtable @{LogName='System';Id=41}</code><span class="comment">Event 41 = unexpected shutdown. Contains stop code &amp; timestamp</span></div>
+    <div class="cmd-block br"><code class="cmd">Get-EventLog System -Source "BugCheck" -Newest 10</code><span class="comment">BugCheck = BSOD event. Stop code: 0x0000xxxx → Google it</span></div>
+    <div class="cmd-block br"><code class="cmd">dir C:\Windows\Minidump</code><span class="comment">.dmp files created at each crash. Analyze with WinDbg</span></div>
+    <div class="cmd-block br"><code class="cmd">sfc /scannow</code><span class="comment">System file corruption = common BSOD cause. Repairs from WinSxS</span></div>
+    <div class="cmd-block br"><code class="cmd">dism /online /cleanup-image /restorehealth</code><span class="comment">Deeper repair if SFC fails. Requires internet.</span></div>
+    <div class="gui">🖱 <strong>GUI:</strong> Event Viewer <span class="arr">→</span> Windows Logs <span class="arr">→</span> System <span class="arr">→</span> Filter: Critical + Error</div>
+    <div class="gui">🖱 <strong>GUI (WinDbg):</strong> Microsoft Store → WinDbg Preview → Open → Crash Dump → Analyze !analyze -v</div>
+  </div>
+
+  <div class="card cb">
+    <h3 class="h-b">🔑 Account Locked Out</h3>
+    <div class="scenario">
+      <div class="scenario-hdr"><span class="sc-icon">🔐</span><div class="sc-title">Real Scenario</div><span class="sc-badge sca">COMMON</span></div>
+      <div class="scenario-body">Help desk gets 5 calls: <strong>"My account keeps locking every 20 minutes."</strong> Event 4740 shows lockout source is <code>LAPTOP-FINANCE-04</code>. On that machine, a mapped network drive still has the old password saved in Windows Credential Manager. Clearing the saved credential stops the lockouts.</div>
+    </div>
+    <div class="lbl l-ps">PowerShell (AD Module)</div>
+    <div class="cmd-block bb"><code class="cmd">Get-ADUser username | Select LockedOut,BadLogonCount,LastBadPasswordAttempt</code><span class="comment">Is it locked? How many bad attempts? When was last bad attempt?</span></div>
+    <div class="cmd-block bb"><code class="cmd">Unlock-ADAccount -Identity username</code><span class="comment">Unlock immediately. Don't reset password unless explicitly requested.</span></div>
+    <div class="cmd-block bb"><code class="cmd">Search-ADAccount -LockedOut</code><span class="comment">Find ALL locked accounts. Multiple = possible spray attack.</span></div>
+    <div class="cmd-block bb"><code class="cmd">Get-EventLog Security -InstanceId 4740 -Newest 10 | Select Message</code><span class="comment">Event 4740 = lockout. "Caller Computer Name" = source machine!</span></div>
+    <div class="cmd-block bb"><code class="cmd">Get-EventLog Security -ComputerName [Source] -InstanceId 4625 -Newest 20</code><span class="comment">On the source machine: event 4625 shows which process/session is failing</span></div>
+    <div class="gui">🖱 <strong>GUI:</strong> ADUC <span class="arr">→</span> Find user <span class="arr">→</span> Account tab <span class="arr">→</span> Unlock account ✓</div>
+    <div class="gui">🖱 <strong>Check saved creds:</strong> Control Panel <span class="arr">→</span> Credential Manager <span class="arr">→</span> Windows Credentials <span class="arr">→</span> Remove stale entries</div>
+  </div>
+
+  <div class="card cg">
+    <h3 class="h-g">🛠 Service Won't Start</h3>
+    <div class="scenario">
+      <div class="scenario-hdr"><span class="sc-icon">⚙️</span><div class="sc-title">Real Scenario</div><span class="sc-badge scg">MEDIUM</span></div>
+      <div class="scenario-body">SQL Server service fails to start Monday morning. Error: <strong>"The service did not start due to a logon failure."</strong> The service runs as <code>DOMAIN\svc-sql</code>. IT changed that account's password on Friday per rotation policy but forgot to update the service credentials.</div>
+    </div>
+    <div class="lbl l-ps">PowerShell</div>
+    <div class="cmd-block bg"><code class="cmd">Get-Service SQLServer | Select *</code><span class="comment">Status, StartType, CanStop — full picture of the service</span></div>
+    <div class="cmd-block bg"><code class="cmd">Start-Service SQLServer -Verbose</code><span class="comment">Verbose shows exact error message if start fails</span></div>
+    <div class="cmd-block bg"><code class="cmd">Get-EventLog System -Source "Service Control Manager" -Newest 20</code><span class="comment">SCM logs ALL service failures with specific error codes</span></div>
+    <div class="lbl l-cmd">CMD Admin</div>
+    <div class="cmd-block bg"><code class="cmd">sc qc ServiceName</code><span class="comment">Binary path, run-as account, dependencies, start type</span></div>
+    <div class="cmd-block bg"><code class="cmd">sc query ServiceName</code><span class="comment">Quick state + exit code. Error 1069 = logon failure (wrong password)</span></div>
+    <div class="gui">🖱 <strong>Fix logon account:</strong> services.msc <span class="arr">→</span> Right-click service <span class="arr">→</span> Properties <span class="arr">→</span> Log On tab <span class="arr">→</span> Update credentials</div>
+    <div class="gui">🖱 <strong>Dependencies:</strong> services.msc <span class="arr">→</span> Properties <span class="arr">→</span> Dependencies tab</div>
+  </div>
+</div>
+
+<!-- Windows Security Commands -->
+<div class="g2" style="margin-bottom:14px;">
+  <div class="card cr">
+    <h3 class="h-r">🦠 Suspected Malware / Unusual Process</h3>
+    <div class="scenario">
+      <div class="scenario-hdr"><span class="sc-icon">🦠</span><div class="sc-title">Real Scenario</div><span class="sc-badge scr">CRITICAL</span></div>
+      <div class="scenario-body">User reports PC is <strong>"really slow and the fan is loud."</strong> netstat shows an outbound connection to <code>45.33.32.156:4444</code> from a process called <code>svchost.exe</code> running from <code>C:\Users\user\AppData\Temp\</code>. This is NOT real svchost — it's a Meterpreter reverse shell. The user opened a phishing attachment 2 hours ago.</div>
+    </div>
+    <div class="alert ar"><span class="alert-i">⚠️</span><div><strong>Document every action.</strong> Preserve evidence before making changes. Get authorization before containment.</div></div>
+    <div class="lbl l-cmd">CMD / PowerShell — In Order</div>
+    <div class="srow"><span class="snum sr">1</span><div class="scnt">
+      <div class="cmd-block br"><code class="cmd">netstat -ano | findstr ESTABLISHED</code><span class="comment">Map all active connections. Note suspicious PIDs + remote IPs</span></div>
+    </div></div>
+    <div class="srow"><span class="snum sr">2</span><div class="scnt">
+      <div class="cmd-block br"><code class="cmd">tasklist /fi "pid eq [SuspiciousPID]"</code><span class="comment">Map PID to process name. Legit svchost runs from System32 NOT AppData</span></div>
+    </div></div>
+    <div class="srow"><span class="snum sr">3</span><div class="scnt">
+      <div class="lbl l-ps">PowerShell</div>
+      <div class="cmd-block br"><code class="cmd">Get-WmiObject Win32_Process -Filter "ProcessId=[PID]" | Select CommandLine,ExecutablePath,ParentProcessId</code><span class="comment">Full path + args + parent. Malware in Temp/AppData/Roaming = red flag</span></div>
+    </div></div>
+    <div class="srow"><span class="snum sr">4</span><div class="scnt">
+      <div class="cmd-block br"><code class="cmd">Get-FileHash [ProcessPath] -Algorithm SHA256</code><span class="comment">Submit hash to virustotal.com — positive detections = confirmed malware</span></div>
+    </div></div>
+    <div class="srow"><span class="snum sr">5</span><div class="scnt">
+      <div class="cmd-block br"><code class="cmd">reg query HKLM\Software\Microsoft\Windows\CurrentVersion\Run
+reg query HKCU\Software\Microsoft\Windows\CurrentVersion\Run</code><span class="comment">Run keys = #1 malware persistence method. Check both HKLM and HKCU</span></div>
+    </div></div>
+    <div class="srow"><span class="snum sr">6</span><div class="scnt">
+      <div class="cmd-block br"><code class="cmd">schtasks /query /fo LIST /v | findstr /i "task name\|run as\|task to run"</code><span class="comment">Scheduled tasks from Temp/AppData = malware persistence</span></div>
+    </div></div>
+    <div class="gui">🖱 <strong>Containment:</strong> MDE Portal <span class="arr">→</span> Device <span class="arr">→</span> Actions <span class="arr">→</span> <code>Isolate Device</code></div>
+    <div class="gui">🖱 <strong>Autoruns check:</strong> Sysinternals Autoruns.exe → Everything tab → Highlight non-Microsoft entries</div>
+  </div>
+
+  <div class="card cp">
+    <h3 class="h-p">🔒 Permission Denied / Access Control</h3>
+    <div class="scenario">
+      <div class="scenario-hdr"><span class="sc-icon">🔒</span><div class="sc-title">Real Scenario</div><span class="sc-badge scg">MEDIUM</span></div>
+      <div class="scenario-body">New employee in HR can't access the <code>\\fileserver\HR-Confidential</code> share. She's in the <code>HR-Staff</code> AD group. Investigation finds the <strong>Share permission</strong> only allows <code>HR-Management</code>. NTFS allows HR-Staff but the share permission (most restrictive) blocks access.</div>
+    </div>
+    <div class="lbl l-ps">PowerShell</div>
+    <div class="cmd-block bp"><code class="cmd">whoami /groups</code><span class="comment">All current user group memberships — verify required group is present</span></div>
+    <div class="cmd-block bp"><code class="cmd">Get-Acl "\\server\share\folder" | Format-List</code><span class="comment">NTFS ACL entries — find if user/group has required permission</span></div>
+    <div class="lbl l-cmd">CMD</div>
+    <div class="cmd-block bp"><code class="cmd">icacls "C:\Path\To\Resource"</code><span class="comment">(F)=Full (M)=Modify (R)=Read (W)=Write. Most restrictive of share+NTFS wins!</span></div>
+    <div class="cmd-block bp"><code class="cmd">net share</code><span class="comment">List share permissions. BOTH share AND NTFS apply — check both!</span></div>
+    <div class="cmd-block bp"><code class="cmd">Get-ADUser user -Properties MemberOf | Select -ExpandProperty MemberOf</code><span class="comment">Full AD group list. Token built at login — re-login after new group add</span></div>
+    <div class="cmd-block bp"><code class="cmd">gpupdate /force</code><span class="comment">Force GP refresh after new group membership. Still need re-login for token.</span></div>
+    <div class="gui">🖱 <strong>Check effective access:</strong> Folder Properties <span class="arr">→</span> Security <span class="arr">→</span> Advanced <span class="arr">→</span> Effective Access <span class="arr">→</span> Select user</div>
+    <div class="gui">🖱 <strong>Add permission:</strong> Folder Properties <span class="arr">→</span> Security <span class="arr">→</span> Edit <span class="arr">→</span> Add user/group</div>
+  </div>
+</div>
+
+<!-- Event IDs -->
+<div class="card cr">
+  <h3 class="h-r">📋 Critical Windows Security Event IDs</h3>
+  <table>
+    <tr><th>Event ID</th><th>Log</th><th>Meaning</th><th>Key Field</th><th>Investigation Use</th></tr>
+    <tr><td><code>4624</code></td><td>Security</td><td>Successful logon</td><td>Logon Type (2=interactive, 3=network, 10=remote, 5=service)</td><td>Baseline normal logins. Type 10 at 3am from Russia = compromise</td></tr>
+    <tr><td><code>4625</code></td><td>Security</td><td>Failed logon</td><td>Sub Status (0xC000006A=wrong password, 0xC0000064=wrong username)</td><td>Find source of account lockouts; detect brute force</td></tr>
+    <tr><td><code>4740</code></td><td>Security</td><td>Account locked out</td><td><strong>Caller Computer Name</strong> = the machine that caused lockout</td><td>Go to that machine, find Event 4625, find the guilty process</td></tr>
+    <tr><td><code>4648</code></td><td>Security</td><td>Explicit credential logon</td><td>Target account + network address</td><td>Detects Pass-the-Hash / runas / credential stuffing</td></tr>
+    <tr><td><code>4688</code></td><td>Security</td><td>New process created</td><td>Process name + command line + creator</td><td>Detect malware process launches (enable via GPO: Audit Process Creation)</td></tr>
+    <tr><td><code>4698</code></td><td>Security</td><td>Scheduled task created</td><td>Task name + run-as account + action</td><td>Detect malware persistence via scheduled tasks</td></tr>
+    <tr><td><code>4720</code></td><td>Security</td><td>User account created</td><td>New account name + creator</td><td>Detect unauthorized account creation during active compromise</td></tr>
+    <tr><td><code>4732</code></td><td>Security</td><td>Added to security group</td><td>Group name + added account</td><td>Detect privilege escalation (added to Domain Admins)</td></tr>
+    <tr><td><code>41</code></td><td>System</td><td>Unexpected shutdown</td><td>BugCheckCode = stop code</td><td>BSoD forensics — find stop code and analyze minidump</td></tr>
+    <tr><td><code>7045</code></td><td>System</td><td>New service installed</td><td>Service name + image path</td><td>Malware installing itself as a Windows service for persistence</td></tr>
+    <tr><td><code>4776</code></td><td>Security</td><td>Credential validation (NTLM)</td><td>Error code + source workstation</td><td>NTLM auth failures — old credentials, time skew, or NTLM relay attack</td></tr>
+  </table>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     3. LINUX ADMIN
+═══════════════════════════════════════════ -->
+<div class="sec" id="linux">
+<div class="sec-hdr">
+  <span class="sic">🐧</span>
+  <h2>Linux Admin — Theory, Commands & Troubleshooting</h2>
+  <span class="sbadge ht-g">SSH · systemd · Disk · Performance · Logs · Security</span>
+</div>
+
+<div class="g2" style="margin-bottom:14px;">
+  <div class="theory tg">
+    <div class="theory-title" style="color:var(--green);">📖 Linux Architecture — Core Concepts</div>
+    <div class="theory-body">
+      Linux follows the <strong>Unix philosophy</strong>: everything is a file. The kernel manages hardware. <strong>systemd</strong> is the init system (PID 1) — it starts all services, manages dependencies, and captures logs via the journal.<br><br>
+      <strong>File permission model:</strong> Every file has Owner/Group/Other with Read(4)/Write(2)/Execute(1). <code>chmod 755</code> = owner full, group/others read+execute. Root (UID 0) bypasses all permission checks.<br><br>
+      <strong>Processes:</strong> Every running program is a process with a PID. Parent-child relationships: killing a parent may orphan children. <code>systemd</code> adopts orphaned processes.
+    </div>
+  </div>
+  <div class="theory tg">
+    <div class="theory-title" style="color:var(--green);">🔑 systemd — The Modern Linux Service Manager</div>
+    <div class="theory-body">
+      <strong>systemctl</strong> is your primary service management tool. Services are defined in <code>.service</code> unit files under <code>/etc/systemd/system/</code>.<br><br>
+      <strong>journalctl</strong> replaces reading raw log files. It centralizes ALL logs from ALL services. Key flags: <code>-u servicename</code> (filter by service), <code>-xe</code> (jump to end with context), <code>-f</code> (follow live), <code>--since "1 hour ago"</code> (time filter).<br><br>
+      <strong>Service states:</strong> active(running), active(exited), failed, inactive, activating, deactivating. <code>failed</code> = crashed. Check exit code and logs.
+    </div>
+  </div>
+</div>
+
+<div class="g3" style="margin-bottom:14px;">
+  <div class="card cg">
+    <h3 class="h-g">🔌 Cannot SSH to Linux Server</h3>
+    <div class="scenario">
+      <div class="scenario-hdr"><span class="sc-icon">🔐</span><div class="sc-title">Real Scenario</div><span class="sc-badge sca">COMMON</span></div>
+      <div class="scenario-body">Engineer can't SSH to prod web server. <strong>"ssh: connect to host 10.1.2.50 port 22: Connection refused."</strong> They restarted the server after applying kernel updates. The <code>sshd</code> service failed to start because a <code>/etc/ssh/sshd_config</code> edit had a syntax error in <code>AllowUsers</code>.</div>
+    </div>
+    <div class="lbl l-bash">Bash — In Order</div>
+    <div class="srow"><span class="snum sg">1</span><div class="scnt">
+      <div class="cmd-block bg"><code class="cmd">ping server-ip</code><span class="comment">No response = network/FW issue. Solve network BEFORE trying SSH fix</span></div>
+    </div></div>
+    <div class="srow"><span class="snum sg">2</span><div class="scnt">
+      <div class="cmd-block bg"><code class="cmd">ssh -v user@server</code><span class="comment">"Connection refused" = SSH not running. "Timeout" = FW blocks port 22</span></div>
+    </div></div>
+    <div class="srow"><span class="snum sg">3</span><div class="scnt">
+      <div class="cmd-block bg"><code class="cmd">systemctl status sshd</code><span class="comment">Active(running) = SSH up. Failed = SSH crashed. Read the error message!</span></div>
+    </div></div>
+    <div class="srow"><span class="snum sg">4</span><div class="scnt">
+      <div class="cmd-block bg"><code class="cmd">sshd -t</code><span class="comment">Test sshd config for syntax errors WITHOUT restarting the service</span></div>
+    </div></div>
+    <div class="srow"><span class="snum sg">5</span><div class="scnt">
+      <div class="cmd-block bg"><code class="cmd">systemctl start sshd && systemctl enable sshd</code><span class="comment">Start SSH + enable on boot. Check status after.</span></div>
+    </div></div>
+    <div class="srow"><span class="snum sg">6</span><div class="scnt">
+      <div class="cmd-block bg"><code class="cmd">ss -tlnp | grep :22</code><span class="comment">Confirm sshd listening on port 22. Not shown = SSH not running</span></div>
+    </div></div>
+    <div class="srow"><span class="snum sg">7</span><div class="scnt">
+      <div class="cmd-block bg"><code class="cmd">sudo ufw status
+sudo iptables -L INPUT -n | grep 22</code><span class="comment">Firewall check. "REJECT" or no ALLOW rule for port 22 = blocked</span></div>
+    </div></div>
+    <div class="srow"><span class="snum sg">8</span><div class="scnt">
+      <div class="cmd-block bg"><code class="cmd">tail -50 /var/log/auth.log | grep sshd</code><span class="comment">"Too many auth failures" = key problem. "Permission denied" = wrong key/user</span></div>
+    </div></div>
+    <div class="srow"><span class="snum sg">9</span><div class="scnt">
+      <div class="cmd-block bg"><code class="cmd">grep "AllowUsers\|PermitRootLogin\|Port\|MaxAuthTries" /etc/ssh/sshd_config</code><span class="comment">Your user not in AllowUsers = access denied even with right password/key</span></div>
+    </div></div>
+  </div>
+
+  <div class="card ca">
+    <h3 class="h-a">⚡ Service Not Starting / Crashing</h3>
+    <div class="scenario">
+      <div class="scenario-hdr"><span class="sc-icon">💥</span><div class="sc-title">Real Scenario</div><span class="sc-badge sca">COMMON</span></div>
+      <div class="scenario-body">Nginx web server fails to start after config update. <code>systemctl status nginx</code> shows: <strong>"nginx: [emerg] invalid number of arguments in 'listen' directive."</strong> A developer edited the nginx.conf and accidentally deleted a semicolon. <code>nginx -t</code> would have caught this before deploying.</div>
+    </div>
+    <div class="lbl l-bash">Bash</div>
+    <div class="cmd-block ba"><code class="cmd">systemctl status servicename</code><span class="comment">State + last 10 log lines + exit code. ALWAYS start here.</span></div>
+    <div class="cmd-block ba"><code class="cmd">journalctl -u servicename -n 100 --no-pager</code><span class="comment">Last 100 lines of service log. Read error carefully — it tells you exactly why</span></div>
+    <div class="cmd-block ba"><code class="cmd">journalctl -u servicename --since "10 minutes ago" -f</code><span class="comment">Live log during restart attempt. -f = follow. Watch for the exact crash moment</span></div>
+    <div class="cmd-block ba"><code class="cmd">nginx -t          # test nginx config
+apache2ctl configtest  # test apache config  
+named-checkconf   # test bind/named config</code><span class="comment">Test config syntax BEFORE restart — catches 90% of service start failures</span></div>
+    <div class="cmd-block ba"><code class="cmd">systemctl restart servicename && sleep 2 && systemctl status servicename</code><span class="comment">Restart and immediately verify. Starts-then-fails = config or dependency issue</span></div>
+    <div class="cmd-block ba"><code class="cmd">systemctl list-dependencies servicename</code><span class="comment">A failed dependency prevents this service from starting. Start deps first.</span></div>
+    <div class="cmd-block ba"><code class="cmd">ls -la /var/run/servicename.pid
+rm -f /var/run/servicename.pid</code><span class="comment">Stale PID file from crash = service thinks it's still running. Remove &amp; retry.</span></div>
+
+    <div class="div"></div>
+    <h3 class="h-a">🔐 Linux File Permissions</h3>
+    <div class="theory ta" style="margin-bottom:8px;">
+      <div class="theory-body">
+        <strong>Format:</strong> <code>rwxrwxrwx</code> = Owner|Group|Others. r=4, w=2, x=1.<br>
+        <code>chmod 755 file</code> = owner rwx, group r-x, others r-x<br>
+        <code>chmod 600 ~/.ssh/id_rsa</code> = private key must be 600 (only owner reads)<br>
+        <code>chown user:group file</code> = change ownership
+      </div>
+    </div>
+    <div class="cmd-block ba"><code class="cmd">ls -la /path/to/file</code><span class="comment">See permissions, owner, group, size</span></div>
+    <div class="cmd-block ba"><code class="cmd">chmod 755 /var/www/html && chown -R www-data:www-data /var/www/html</code><span class="comment">Fix web server file permission errors (403 Forbidden)</span></div>
+    <div class="cmd-block ba"><code class="cmd">getfacl /path && setfacl -m u:username:rwx /path</code><span class="comment">ACL for fine-grained access beyond owner/group/others</span></div>
+  </div>
+
+  <div class="card cr">
+    <h3 class="h-r">💾 Disk Full / No Space Left on Device</h3>
+    <div class="scenario">
+      <div class="scenario-hdr"><span class="sc-icon">💽</span><div class="sc-title">Real Scenario</div><span class="sc-badge scr">URGENT</span></div>
+      <div class="scenario-body">Database server throws <strong>"No space left on device"</strong>. <code>df -h</code> shows <code>/var</code> at 100%. App log at <code>/var/log/app/debug.log</code> is <strong>180GB</strong> — debug logging was accidentally left enabled in prod by a developer. Truncating the file and fixing the log level restores service.</div>
+    </div>
+    <div class="lbl l-bash">Bash</div>
+    <div class="cmd-block br"><code class="cmd">df -h</code><span class="comment">All filesystems. Find the one at 100%. Check /var, /tmp, /home first.</span></div>
+    <div class="cmd-block br"><code class="cmd">du -sh /* 2>/dev/null | sort -rh | head -20</code><span class="comment">Top-level directories by size. Drill into the biggest one.</span></div>
+    <div class="cmd-block br"><code class="cmd">du -sh /var/log/* | sort -rh | head -10</code><span class="comment">/var/log is #1 culprit. Find the runaway log file.</span></div>
+    <div class="cmd-block br"><code class="cmd">find / -size +500M -type f 2>/dev/null</code><span class="comment">Find all files over 500MB. Core dumps in /tmp are common hidden culprits</span></div>
+    <div class="cmd-block br"><code class="cmd">> /var/log/app/debug.log</code><span class="comment">Truncate file to 0 bytes WITHOUT deleting (process keeps file handle open)</span></div>
+    <div class="cmd-block br"><code class="cmd">journalctl --disk-usage
+journalctl --vacuum-size=500M</code><span class="comment">systemd journal size + vacuum to 500MB immediately</span></div>
+    <div class="cmd-block br"><code class="cmd">apt-get autoremove && apt-get clean   # Debian/Ubuntu
+yum clean all                           # RHEL/CentOS</code><span class="comment">Clean package cache — can free several GBs on older systems</span></div>
+    <div class="cmd-block br"><code class="cmd">df -i</code><span class="comment">⚡ Check INODES — disk can be "full" even with free space if inodes exhausted (too many small files)</span></div>
+  </div>
+</div>
+
+<div class="g2">
+  <div class="card cb">
+    <h3 class="h-b">🐌 High Load / CPU / Memory Issues</h3>
+    <div class="scenario">
+      <div class="scenario-hdr"><span class="sc-icon">🔥</span><div class="sc-title">Real Scenario</div><span class="sc-badge scr">URGENT</span></div>
+      <div class="scenario-body">Load average is <strong>48.2</strong> on an 8-core server. <code>iostat</code> shows disk at 100% utilization. <code>vmstat</code> shows heavy swapping (si/so non-zero). A runaway backup job started hitting the database at peak hours, causing I/O saturation and RAM exhaustion simultaneously.</div>
+    </div>
+    <div class="lbl l-bash">Bash</div>
+    <div class="cmd-block bb"><code class="cmd">uptime</code><span class="comment">Load avg 1/5/15 min. Load > CPU core count = overloaded. uptime shows since when</span></div>
+    <div class="cmd-block bb"><code class="cmd">top -b -n1 | head -30</code><span class="comment">Snapshot of top processes. wa% = I/O wait (disk bottleneck)</span></div>
+    <div class="cmd-block bb"><code class="cmd">htop</code><span class="comment">Interactive. F6=sort, F5=tree view. Shows CPU per core. Install: apt install htop</span></div>
+    <div class="cmd-block bb"><code class="cmd">iostat -x 2 5</code><span class="comment">Disk I/O every 2s for 5 iters. %util≈100% = disk bottleneck, NOT CPU</span></div>
+    <div class="cmd-block bb"><code class="cmd">vmstat 2 10</code><span class="comment">si/so = swap in/out per sec. Non-zero = RAM exhausted → severe performance hit</span></div>
+    <div class="cmd-block bb"><code class="cmd">free -h</code><span class="comment">'available' = what processes can actually use (includes reclaimable cache)</span></div>
+    <div class="cmd-block bb"><code class="cmd">ps aux --sort=-%cpu | head -15
+ps aux --sort=-%mem | head -15</code><span class="comment">Find top CPU and top memory consumers separately</span></div>
+    <div class="cmd-block bb"><code class="cmd">dmesg | grep -i "oom\|killed\|out of memory"</code><span class="comment">OOM killer silently kills processes under RAM pressure. Check here after crashes</span></div>
+    <div class="cmd-block bb"><code class="cmd">kill -9 [PID]                   # force kill
+nice -n 19 [command]            # lower priority
+renice 19 -p [PID]              # lower running process priority</code><span class="comment">Kill runaway or lower its CPU priority</span></div>
+  </div>
+
+  <div class="card cg">
+    <h3 class="h-g">Linux Core Reference</h3>
+    <table>
+      <tr><th>Command</th><th>What it Does</th><th>Key Output</th></tr>
+      <tr><td><code>journalctl -xe</code></td><td>Most recent system errors with context</td><td>Start EVERY Linux investigation here</td></tr>
+      <tr><td><code>dmesg | tail -50</code></td><td>Kernel ring buffer — hardware errors</td><td>OOM kills, driver errors, disk errors</td></tr>
+      <tr><td><code>last -n 20</code></td><td>Recent logins + logouts + reboots</td><td>Unauthorized logins, unexpected reboots</td></tr>
+      <tr><td><code>lastb | head -20</code></td><td>Failed login attempts</td><td>Brute force detection</td></tr>
+      <tr><td><code>who / w</code></td><td>Currently logged-in users</td><td>Detect unexpected active sessions</td></tr>
+      <tr><td><code>lsof -p [PID]</code></td><td>Files/sockets open by process</td><td>Find what a process has open/locked</td></tr>
+      <tr><td><code>netstat -tulpn</code></td><td>All listening ports + PIDs</td><td>Find which service owns which port</td></tr>
+      <tr><td><code>ss -tulpn</code></td><td>Modern netstat (faster)</td><td>Same as netstat but faster/more detail</td></tr>
+      <tr><td><code>crontab -l -u user</code></td><td>User's scheduled tasks</td><td>Backdoor cron jobs, persistence check</td></tr>
+      <tr><td><code>find / -perm -4000 2>/dev/null</code></td><td>SUID files (run as owner, not caller)</td><td>Privilege escalation vector check</td></tr>
+      <tr><td><code>aureport --failed</code></td><td>auditd failed events summary</td><td>Security event summary (needs auditd)</td></tr>
+      <tr><td><code>getenforce</code></td><td>SELinux enforcement mode</td><td>Enforcing/Permissive/Disabled — can block even root</td></tr>
+    </table>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     4. AZURE
+═══════════════════════════════════════════ -->
+<div class="sec" id="azure">
+<div class="sec-hdr">
+  <span class="sic">☁️</span>
+  <h2>Azure Cloud — Theory, CLI & GUI Troubleshooting</h2>
+  <span class="sbadge ht-b">VM · NSG · RBAC · AAD/Entra · Policy · Deployments</span>
+</div>
+
+<div class="g2" style="margin-bottom:14px;">
+  <div class="theory tb">
+    <div class="theory-title" style="color:var(--accent);">📖 Azure Core Architecture</div>
+    <div class="theory-body">
+      Azure is Microsoft's cloud platform. Resources live in <strong>Resource Groups</strong> inside <strong>Subscriptions</strong> inside <strong>Management Groups</strong>. This hierarchy controls billing, policies, and access.<br><br>
+      <strong>Key access controls:</strong> <em>RBAC</em> = who can do what to Azure resources (Owner, Contributor, Reader). <em>Azure AD Conditional Access</em> = who can sign in (MFA, device compliance, location). These are separate systems!<br><br>
+      <strong>Networking:</strong> VNets contain subnets. NSGs filter traffic at subnet or NIC level. UDRs override routing. Azure Firewall/NVA inspects and controls traffic centrally.
+    </div>
+  </div>
+  <div class="theory tb">
+    <div class="theory-title" style="color:var(--accent);">🔑 NSG vs Azure Firewall vs UDR</div>
+    <div class="theory-body">
+      <strong>NSG (Network Security Group)</strong> — Simple L4 rules (IP/port/protocol). Applied to subnet or NIC. Stateful. Lower priority number = evaluated first. Default rules allow VNet traffic, deny internet inbound.<br><br>
+      <strong>Azure Firewall</strong> — Full L4-L7 inspection. Application rules (FQDN-based). Network rules. NAT rules. Central control for all traffic. More expensive.<br><br>
+      <strong>UDR (User Defined Route)</strong> — Overrides Azure's default routing. Common use: <code>0.0.0.0/0 → Virtual Appliance</code> forces ALL internet traffic through a firewall NVA. If NVA is down, nothing gets out.
+    </div>
+  </div>
+</div>
+
+<div class="g3" style="margin-bottom:14px;">
+  <div class="card cb">
+    <h3 class="h-b">🖥 Cannot RDP/SSH to Azure VM</h3>
+    <div class="scenario">
+      <div class="scenario-hdr"><span class="sc-icon">🖥</span><div class="sc-title">Real Scenario</div><span class="sc-badge scr">URGENT</span></div>
+      <div class="scenario-body">Customer can't RDP to their Azure VM after a teammate "cleaned up" NSG rules. The inbound rule for port 3389 was deleted. Even worse, there's no JIT access configured. You add a scoped rule for their IP and service is restored in 2 minutes.</div>
+    </div>
+    <div class="lbl l-az">Azure CLI</div>
+    <div class="srow"><span class="snum sb">1</span><div class="scnt">
+      <div class="cmd-block bb"><code class="cmd">az vm show -g RG -n VMName --query "powerState" -d</code><span class="comment">Check power state first. Deallocated = VM is off, start it.</span></div>
+      <div class="gui">🖱 portal.azure.com <span class="arr">→</span> Virtual Machines <span class="arr">→</span> VM <span class="arr">→</span> Overview (Power state)</div>
+    </div></div>
+    <div class="srow"><span class="snum sb">2</span><div class="scnt">
+      <div class="cmd-block bb"><code class="cmd">az vm start -g RG -n VMName</code><span class="comment">Powers on. Wait ~2 min before testing connectivity.</span></div>
+      <div class="gui">🖱 VM page <span class="arr">→</span> <code>Start</code> button at top</div>
+    </div></div>
+    <div class="srow"><span class="snum sb">3</span><div class="scnt">
+      <div class="cmd-block bb"><code class="cmd">az network nsg rule list --nsg-name MyNSG -g RG -o table</code><span class="comment">No inbound rule for 3389 (RDP) or 22 (SSH) = NSG blocking</span></div>
+      <div class="gui">🖱 VM <span class="arr">→</span> Networking <span class="arr">→</span> Inbound port rules (review for 3389/22)</div>
+    </div></div>
+    <div class="srow"><span class="snum sb">4</span><div class="scnt">
+      <div class="lbl l-warn">SCOPE to YOUR IP only — never 0.0.0.0/0</div>
+      <div class="cmd-block bb"><code class="cmd">az network nsg rule create --nsg-name MyNSG -g RG -n AllowMyRDP \
+  --priority 100 \
+  --source-address-prefixes "203.0.113.50/32" \
+  --destination-port-ranges 3389 \
+  --access Allow --protocol Tcp --direction Inbound</code><span class="comment">Scoped allow rule for single IP. Adjust port for SSH (22)</span></div>
+      <div class="gui">🖱 VM Networking <span class="arr">→</span> Add inbound port rule <span class="arr">→</span> Source: My IP, Port: 3389</div>
+    </div></div>
+    <div class="srow"><span class="snum sb">5</span><div class="scnt">
+      <div class="cmd-block bb"><code class="cmd">az vm run-command invoke -g RG -n VM \
+  --command-id RunPowerShellScript \
+  --scripts "netstat -an | findstr :3389"</code><span class="comment">Check RDP listening INSIDE VM even without external access</span></div>
+      <div class="gui">🖱 VM <span class="arr">→</span> Help <span class="arr">→</span> Run command <span class="arr">→</span> RunPowerShellScript</div>
+    </div></div>
+    <div class="gui">🖱 <strong>Emergency access (no SSH/RDP):</strong> VM <span class="arr">→</span> Help <span class="arr">→</span> Serial console</div>
+    <div class="gui">🖱 <strong>Boot diagnostics (won't boot):</strong> VM <span class="arr">→</span> Help <span class="arr">→</span> Boot diagnostics <span class="arr">→</span> Screenshot</div>
+    <div class="gui">🖱 <strong>JIT access (best practice):</strong> VM <span class="arr">→</span> Configuration <span class="arr">→</span> Enable Just-in-time</div>
+  </div>
+
+  <div class="card cp">
+    <h3 class="h-p">🔐 Azure AD / Conditional Access Blocking</h3>
+    <div class="scenario">
+      <div class="scenario-hdr"><span class="sc-icon">🚫</span><div class="sc-title">Real Scenario</div><span class="sc-badge sca">COMMON</span></div>
+      <div class="scenario-body">CFO is traveling to Singapore. Azure AD blocks their M365 login. CA policy: <strong>"Block access from countries not in Named Locations."</strong> Singapore isn't in the approved locations list. You need to either add Singapore to Named Locations or create an exception for the CFO's account.</div>
+    </div>
+    <div class="lbl l-gui">Portal First</div>
+    <div class="gui">🖱 <strong>Review sign-in:</strong> portal.azure.com <span class="arr">→</span> Azure AD <span class="arr">→</span> Sign-in logs <span class="arr">→</span> Filter by user <span class="arr">→</span> Click failed sign-in <span class="arr">→</span> Conditional Access tab</div>
+    <div class="gui">🖱 <strong>What If (simulate):</strong> Azure AD <span class="arr">→</span> Security <span class="arr">→</span> Conditional Access <span class="arr">→</span> What If <span class="arr">→</span> Enter user + app + IP/country</div>
+    <div class="gui">🖱 <strong>Named Locations:</strong> CA <span class="arr">→</span> Named Locations <span class="arr">→</span> Add country</div>
+    <div class="gui">🖱 <strong>Check device compliance:</strong> Endpoint Manager (intune.microsoft.com) <span class="arr">→</span> Devices <span class="arr">→</span> Find device <span class="arr">→</span> Compliance status</div>
+    <div class="lbl l-ps">PowerShell (AzureAD module)</div>
+    <div class="cmd-block bp"><code class="cmd">Get-AzureADUserRegisteredDevice -ObjectId [UserObjectId]</code><span class="comment">Confirm device is registered/compliant. Non-compliant = CA blocks if policy requires it</span></div>
+    <div class="cmd-block bp"><code class="cmd">Revoke-AzureADUserAllRefreshToken -ObjectId [UserObjectId]</code><span class="comment">Kill all active sessions — forces re-auth with new CA policy applied</span></div>
+    <div class="cmd-block bp"><code class="cmd">Get-MsolUser -UserPrincipalName user@domain.com | Select StrongAuthenticationRequirements</code><span class="comment">Per-user MFA status (legacy — separate from CA policy MFA)</span></div>
+
+    <div class="div"></div>
+    <h3 class="h-p">🚫 RBAC Authorization Failed</h3>
+    <div class="scenario" style="margin-bottom:8px;">
+      <div class="scenario-hdr"><span class="sc-icon">🔒</span><div class="sc-title">Real Scenario</div><span class="sc-badge sca">COMMON</span></div>
+      <div class="scenario-body">Dev gets <strong>"AuthorizationFailed"</strong> trying to create an Azure VM. They have Contributor on the Resource Group but a <strong>Azure Policy</strong> blocks VM creation unless it's in an approved region. The error says what policy is blocking — you show them how to request an exception.</div>
+    </div>
+    <div class="lbl l-az">Azure CLI</div>
+    <div class="cmd-block bp"><code class="cmd">az role assignment list --assignee user@domain.com --all -o table</code><span class="comment">All RBAC roles across all scopes for this user</span></div>
+    <div class="cmd-block bp"><code class="cmd">az policy state list -g RG --query "[?complianceState=='NonCompliant']" -o table</code><span class="comment">Azure Policy blocking resource creation — find which policy and why</span></div>
+    <div class="cmd-block bp"><code class="cmd">az role assignment create --assignee user@domain.com --role "Contributor" --scope /subscriptions/[subId]/resourceGroups/[RG]</code><span class="comment">Grant role at RG scope. Use least privilege — minimum scope needed.</span></div>
+    <div class="gui">🖱 <strong>Assign role:</strong> RG <span class="arr">→</span> Access control (IAM) <span class="arr">→</span> Add role assignment</div>
+    <div class="gui">🖱 <strong>Check effective access:</strong> IAM <span class="arr">→</span> Check access <span class="arr">→</span> Search user</div>
+    <div class="gui">🖱 <strong>Policy compliance:</strong> Policy <span class="arr">→</span> Compliance <span class="arr">→</span> Click policy <span class="arr">→</span> View non-compliant resources</div>
+  </div>
+
+  <div class="card cg">
+    <h3 class="h-g">🌐 VM Cannot Reach Internet / External</h3>
+    <div class="scenario">
+      <div class="scenario-hdr"><span class="sc-icon">🌍</span><div class="sc-title">Real Scenario</div><span class="sc-badge sca">MEDIUM</span></div>
+      <div class="scenario-body">Azure VM can ping other VMs in the VNet but cannot reach the internet. A UDR forces all <code>0.0.0.0/0</code> traffic through a Network Virtual Appliance (firewall VM). The NVA was deallocated (stopped to save cost) and nobody noticed. Traffic routes to a stopped VM = black hole.</div>
+    </div>
+    <div class="lbl l-az">Azure CLI</div>
+    <div class="cmd-block bg"><code class="cmd">az network nsg rule list --nsg-name NSG -g RG --direction Outbound -o table</code><span class="comment">Check for explicit outbound deny rules blocking internet traffic</span></div>
+    <div class="cmd-block bg"><code class="cmd">az network route-table list -g RG -o table</code><span class="comment">UDRs routing traffic through NVA — check if NVA is up and running</span></div>
+    <div class="cmd-block bg"><code class="cmd">az vm run-command invoke -g RG -n VM \
+  --command-id RunPowerShellScript \
+  --scripts "Invoke-WebRequest https://www.google.com -UseBasicParsing"</code><span class="comment">Test internet from inside the VM directly</span></div>
+    <div class="cmd-block bg"><code class="cmd">az network watcher show-next-hop -g RG \
+  --vm VMName --source-ip 10.0.1.4 \
+  --dest-ip 8.8.8.8</code><span class="comment">Network Watcher: shows where packets go from this VM. Next hop reveals routing issue</span></div>
+    <div class="gui">🖱 <strong>Effective routes:</strong> VM <span class="arr">→</span> Networking <span class="arr">→</span> NIC link <span class="arr">→</span> Effective routes</div>
+    <div class="gui">🖱 <strong>Effective NSG:</strong> VM <span class="arr">→</span> Networking <span class="arr">→</span> Effective security rules</div>
+    <div class="gui">🖱 <strong>IP flow verify:</strong> portal.azure.com <span class="arr">→</span> Network Watcher <span class="arr">→</span> IP flow verify <span class="arr">→</span> Enter VM + dest IP/port</div>
+    <div class="gui">🖱 <strong>Connection troubleshoot:</strong> Network Watcher <span class="arr">→</span> Connection troubleshoot <span class="arr">→</span> Source VM + dest</div>
+
+    <div class="div"></div>
+    <h3 class="h-g">📊 Deployment Failing</h3>
+    <div class="cmd-block bg"><code class="cmd">az deployment group show -g RG -n DeploymentName --query properties.error</code><span class="comment">Get the specific error message and code from failed deployment</span></div>
+    <div class="cmd-block bg"><code class="cmd">az monitor activity-log list -g RG --status Failed --max-events 10 -o table</code><span class="comment">Recent failed operations with full inner error details</span></div>
+    <div class="cmd-block bg"><code class="cmd">az vm list-usage --location eastus -o table</code><span class="comment">Quota check — exceeded = can't create more VMs. Request increase.</span></div>
+    <div class="gui">🖱 <strong>Deployment history:</strong> RG <span class="arr">→</span> Deployments <span class="arr">→</span> Click failed <span class="arr">→</span> Error details</div>
+    <div class="gui">🖱 <strong>Activity log:</strong> RG <span class="arr">→</span> Activity log <span class="arr">→</span> Filter: Status=Failed</div>
+    <div class="gui">🖱 <strong>Quota increase:</strong> Subscription <span class="arr">→</span> Usage + quotas <span class="arr">→</span> Request increase</div>
+  </div>
+</div>
+
+<!-- Azure concepts table -->
+<div class="card cb">
+  <h3 class="h-b">Azure Architecture — Core Concepts Reference</h3>
+  <table>
+    <tr><th>Concept</th><th>Definition</th><th>Key Detail</th><th>CLI Check</th><th>Portal Path</th></tr>
+    <tr><td class="tb">NSG</td><td>Network Security Group — virtual firewall</td><td>Priority 100-4096 (lower = first). Stateful. Applied to subnet or NIC level.</td><td><code>az network nsg list</code></td><td>VM → Networking → Security rules</td></tr>
+    <tr><td class="tb">VNet</td><td>Virtual Network — isolated Azure network</td><td>Address spaces can't overlap for peering. DNS, subnets, DDoS protection all here.</td><td><code>az network vnet list</code></td><td>Virtual Networks → select VNet</td></tr>
+    <tr><td class="tb">RBAC</td><td>Role-Based Access Control</td><td>Owner&gt;Contributor&gt;Reader. Deny assignments override Allow. Scoped: MG&gt;Sub&gt;RG&gt;Resource.</td><td><code>az role assignment list</code></td><td>Resource → Access control (IAM)</td></tr>
+    <tr><td class="tb">Conditional Access</td><td>Policy-based sign-in control</td><td>Evaluates user+device+location+app before allowing. MFA, block, require compliant device.</td><td>PowerShell module</td><td>Azure AD → Security → Conditional Access</td></tr>
+    <tr><td class="tb">Managed Identity</td><td>Azure service auth without credentials</td><td>System (tied to resource lifecycle) vs User (reusable). Assign RBAC roles to identity.</td><td><code>az identity list</code></td><td>VM → Identity → System/User assigned</td></tr>
+    <tr><td class="tb">UDR</td><td>User Defined Route — override routing</td><td>Force traffic through NVA/firewall. If NVA down = blackhole. Check effective routes!</td><td><code>az network route-table list</code></td><td>VM → Networking → Effective routes</td></tr>
+    <tr><td class="tb">Azure Policy</td><td>Governance rules enforced on resources</td><td>Audit or Deny. Can block deployments, enforce tags, require encryption. Inherited from MG/Sub.</td><td><code>az policy assignment list</code></td><td>Policy → Compliance</td></tr>
+    <tr><td class="tb">Public IP (SKU)</td><td>Internet-facing address for Azure resources</td><td>Basic: no zones, dynamic default. Standard: zone-redundant, always static. LB must match VM SKU.</td><td><code>az network public-ip list</code></td><td>VM → Overview → Public IP</td></tr>
+  </table>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     5. EXCHANGE / M365
+═══════════════════════════════════════════ -->
+<div class="sec" id="exchange">
+<div class="sec-hdr">
+  <span class="sic">📧</span>
+  <h2>Exchange Online / M365 — Theory, Commands & Troubleshooting</h2>
+  <span class="sbadge ht-p">Mail Flow · SPF/DKIM/DMARC · Phishing · Quota · Policies</span>
+</div>
+
+<div class="g2" style="margin-bottom:14px;">
+  <div class="theory tp">
+    <div class="theory-title" style="color:var(--purple);">📖 Email Authentication — SPF, DKIM, DMARC Explained</div>
+    <div class="theory-body">
+      <strong>SPF (Sender Policy Framework)</strong> — A TXT DNS record listing which IPs are authorized to send email for your domain. Recipient server checks if sending IP is in the list. Fail = likely spam.<br><br>
+      <strong>DKIM (DomainKeys Identified Mail)</strong> — Cryptographically signs each email with a private key. Recipient checks signature using public key published in DNS. Verifies email wasn't modified in transit.<br><br>
+      <strong>DMARC (Domain-based Message Authentication)</strong> — Builds on SPF+DKIM. Sets policy: <em>none</em> (monitoring only), <em>quarantine</em> (send to spam), <em>reject</em> (block). Sends aggregate reports to the email admin. Without DMARC, SPF/DKIM alone aren't enough to stop spoofing.
+    </div>
+  </div>
+  <div class="theory tp">
+    <div class="theory-title" style="color:var(--purple);">🔑 Exchange Mail Flow Architecture</div>
+    <div class="theory-body">
+      Email flows: Sender MTA → <strong>Transport Rules</strong> (evaluated in order, can block/redirect) → <strong>Anti-spam filtering</strong> (assigns SCL score) → <strong>Safe Attachments</strong> (sandbox detonation) → <strong>Safe Links</strong> (URL rewriting) → <strong>Recipient mailbox</strong>.<br><br>
+      <strong>Message Trace</strong> is your single most powerful tool — logs every step every email takes through the system. Search by sender, recipient, subject, message ID, date range. Shows delivery events, transport rule hits, spam filter decisions, quarantine actions.<br><br>
+      <strong>Junk vs Quarantine:</strong> Junk = moved to user's Junk folder (user can recover). Quarantine = held by admin (admin must release). Controlled by anti-spam policy actions.
+    </div>
+  </div>
+</div>
+
+<div class="g3" style="margin-bottom:14px;">
+  <div class="card cp">
+    <h3 class="h-p">📧 Email Not Delivered / NDR</h3>
+    <div class="scenario">
+      <div class="scenario-hdr"><span class="sc-icon">📨</span><div class="sc-title">Real Scenario</div><span class="sc-badge sca">COMMON</span></div>
+      <div class="scenario-body">User sends email to a new client. Gets NDR: <strong>"550 5.7.1 — Message rejected due to content restrictions."</strong> Message Trace shows a Transport Rule: <strong>"Block emails containing credit card numbers."</strong> The user's email had a sample credit card number in a demo. DLP policy triggered it.</div>
+    </div>
+    <div class="alert ap"><span class="alert-i">💡</span><div><strong>First Step Always:</strong> Message Trace in admin.exchange.microsoft.com — it shows exactly what happened to every email.</div></div>
+    <div class="lbl l-gui">Portal — Start Here</div>
+    <div class="gui">🖱 admin.exchange.microsoft.com <span class="arr">→</span> Mail Flow <span class="arr">→</span> Message Trace <span class="arr">→</span> Enter sender/recipient/date range <span class="arr">→</span> Run</div>
+    <div style="background:var(--code);border:1px solid var(--border);border-radius:7px;padding:10px 12px;margin:7px 0;">
+      <div style="font-size:10px;font-weight:700;color:var(--muted2);margin-bottom:6px;text-transform:uppercase;letter-spacing:.6px;">NDR Codes — Know These</div>
+      <div style="display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:11px;">
+        <code style="color:var(--red);">5.1.1</code><span>Recipient email address doesn't exist → check mailbox or typo</span>
+        <code style="color:var(--red);">5.7.1</code><span>Rejected by policy/spam filter → check transport rules, DLP, spam config</span>
+        <code style="color:var(--red);">5.4.1</code><span>Recipient address rejected → check MX records, routing</span>
+        <code style="color:var(--amber);">4.4.7</code><span>Temporary (retry in progress). If long-running → MX or routing issue</span>
+        <code style="color:var(--green);">2.x.x</code><span>Success! Email was delivered. If user didn't get it → check junk/rules</span>
+      </div>
+    </div>
+    <div class="lbl l-cmd">DNS Check</div>
+    <div class="cmd-block bp"><code class="cmd">nslookup -type=MX contoso.com</code><span class="comment">MX must point to *.mail.protection.outlook.com for M365</span></div>
+    <div class="lbl l-ps">Exchange PowerShell</div>
+    <div class="cmd-block bp"><code class="cmd">Get-Mailbox recipient@domain.com</code><span class="comment">Verify mailbox exists, is enabled, check ProxyAddresses</span></div>
+    <div class="cmd-block bp"><code class="cmd">Get-TransportRule | Where Enabled -eq $true | Select Name,Priority,Comments | Sort Priority</code><span class="comment">All active transport rules by priority — which one could block this email?</span></div>
+    <div class="cmd-block bp"><code class="cmd">Get-MailboxJunkEmailConfiguration user@domain.com | Select Enabled,BlockedSendersAndDomains,TrustedSendersAndDomains</code><span class="comment">Is sender in user's personal block list?</span></div>
+  </div>
+
+  <div class="card ca">
+    <h3 class="h-a">🚫 Email Going to Spam / Junk</h3>
+    <div class="scenario">
+      <div class="scenario-hdr"><span class="sc-icon">🗑</span><div class="sc-title">Real Scenario</div><span class="sc-badge sca">COMMON</span></div>
+      <div class="scenario-body">A vendor complains emails to your company always land in junk. DNS check shows: <strong>SPF exists, DKIM selector doesn't resolve (404), DMARC policy is "none."</strong> The vendor recently migrated to a new email platform and didn't update DKIM DNS records. Emails have no valid DKIM signature → elevated SCL → junk folder.</div>
+    </div>
+    <div class="lbl l-cmd">DNS Authentication Check — First!</div>
+    <div class="cmd-block ba"><code class="cmd">nslookup -type=TXT domain.com</code><span class="comment">Look for: v=spf1 include:... ~all (or -all for strict). Missing = no SPF</span></div>
+    <div class="cmd-block ba"><code class="cmd">nslookup -type=TXT _dmarc.domain.com</code><span class="comment">v=DMARC1; p=none/quarantine/reject. p=none = no enforcement (just reporting)</span></div>
+    <div class="cmd-block ba"><code class="cmd">nslookup -type=TXT selector1._domainkey.domain.com</code><span class="comment">Replace selector1 with your DKIM selector. NXDOMAIN = DKIM not set up</span></div>
+    <div style="background:var(--code);border:1px solid var(--border);border-radius:7px;padding:10px 12px;margin:7px 0;">
+      <div style="font-size:10px;font-weight:700;color:var(--muted2);margin-bottom:6px;text-transform:uppercase;letter-spacing:.6px;">SCL Score (Spam Confidence Level)</div>
+      <div style="display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:11px;">
+        <code style="color:var(--green);">-1</code><span>Safe sender / internal / whitelist</span>
+        <code style="color:var(--green);">0–4</code><span>Not spam — delivered to inbox</span>
+        <code style="color:var(--amber);">5–6</code><span>Spam — moved to Junk folder</span>
+        <code style="color:var(--red);">7–9</code><span>High confidence spam — quarantined or junked</span>
+      </div>
+    </div>
+    <div class="lbl l-ps">Exchange PowerShell</div>
+    <div class="cmd-block ba"><code class="cmd">Get-HostedContentFilterPolicy Default | Select SpamAction,HighConfidenceSpamAction,BulkThreshold</code><span class="comment">What happens at each SCL level — MoveToJmf vs Quarantine</span></div>
+    <div class="gui">🖱 <strong>Anti-spam policy:</strong> security.microsoft.com <span class="arr">→</span> Email &amp; Collaboration <span class="arr">→</span> Policies &amp; rules <span class="arr">→</span> Anti-spam</div>
+    <div class="gui">🖱 <strong>Safe senders:</strong> EAC <span class="arr">→</span> User's mailbox <span class="arr">→</span> Junk email settings <span class="arr">→</span> Safe senders</div>
+    <div class="gui">🖱 <strong>SCL in message trace:</strong> Message Trace result <span class="arr">→</span> Click message <span class="arr">→</span> Message events <span class="arr">→</span> SpamDiagnosticMetadata</div>
+  </div>
+
+  <div class="card cr">
+    <h3 class="h-r">🎣 Phishing / User Clicked Malicious Link</h3>
+    <div class="scenario">
+      <div class="scenario-hdr"><span class="sc-icon">🎣</span><div class="sc-title">Real Scenario</div><span class="sc-badge scr">CRITICAL</span></div>
+      <div class="scenario-body">Monday 8:47am: Finance user reports clicking a <strong>"DocuSign"</strong> link from an email. Safe Links logs show she clicked a URL rewritten to <strong>safelinks.protection.outlook.com</strong> → original URL was a phishing kit. Azure AD Sign-in Logs show a login from Nigeria 4 minutes later. Immediate response required.</div>
+    </div>
+    <div class="lbl l-gui">Immediate Response — In Order</div>
+    <div class="srow"><span class="snum sr">1</span><div class="scnt">
+      <div class="gui">🖱 <strong>Find scope:</strong> security.microsoft.com <span class="arr">→</span> Email &amp; Collaboration <span class="arr">→</span> Explorer <span class="arr">→</span> Search phish campaign <span class="arr">→</span> View all recipients</div>
+    </div></div>
+    <div class="srow"><span class="snum sr">2</span><div class="scnt">
+      <div class="gui">🖱 <strong>Purge emails:</strong> Explorer <span class="arr">→</span> Select all messages <span class="arr">→</span> Actions <span class="arr">→</span> Soft Delete (recoverable for 30 days)</div>
+    </div></div>
+    <div class="srow"><span class="snum sr">3</span><div class="scnt">
+      <div class="gui">🖱 <strong>URL click trace:</strong> security.microsoft.com <span class="arr">→</span> Reports <span class="arr">→</span> Email &amp; Collaboration <span class="arr">→</span> URL protection report</div>
+    </div></div>
+    <div class="srow"><span class="snum sr">4</span><div class="scnt">
+      <div class="gui">🖱 <strong>Check for compromise:</strong> Azure AD <span class="arr">→</span> Sign-in logs <span class="arr">→</span> Filter user <span class="arr">→</span> Find logins after email timestamp</div>
+    </div></div>
+    <div class="srow"><span class="snum sr">5</span><div class="scnt">
+      <div class="lbl l-ps">PowerShell — Immediate Containment</div>
+      <div class="cmd-block br"><code class="cmd">Revoke-AzureADUserAllRefreshToken -ObjectId [UserObjectId]</code><span class="comment">Kill ALL active sessions and tokens immediately</span></div>
+    </div></div>
+    <div class="srow"><span class="snum sr">6</span><div class="scnt">
+      <div class="cmd-block br"><code class="cmd">Set-ADAccountPassword -Identity user -Reset -NewPassword (ConvertTo-SecureString "NewPass1!" -AsPlainText -Force)</code><span class="comment">Reset compromised password — notify user through alternative channel</span></div>
+    </div></div>
+    <div class="srow"><span class="snum sr">7</span><div class="scnt">
+      <div class="cmd-block br"><code class="cmd">Get-InboxRule -Mailbox user@domain.com | Select Name,Enabled,ForwardTo,DeleteMessage,MoveToFolder</code><span class="comment">Check for attacker-created inbox rules for persistence/data exfil</span></div>
+    </div></div>
+    <div class="srow"><span class="snum sr">8</span><div class="scnt">
+      <div class="gui">🖱 <strong>Block sender domain:</strong> security.microsoft.com <span class="arr">→</span> Tenant Allow/Block Lists <span class="arr">→</span> Domains &amp; Email addresses <span class="arr">→</span> Block</div>
+    </div></div>
+  </div>
+</div>
+
+<div class="g2">
+  <div class="card cp">
+    <h3 class="h-p">📦 Mailbox Full — Cannot Send/Receive</h3>
+    <div class="scenario">
+      <div class="scenario-hdr"><span class="sc-icon">📦</span><div class="sc-title">Real Scenario</div><span class="sc-badge sca">COMMON</span></div>
+      <div class="scenario-body">CEO can't send email. Gets: <strong>"Your mailbox is full."</strong> Statistics show 49.8GB of 50GB used. Investigation: Recoverable Items folder has 12GB of items held by a Litigation Hold set 3 years ago. You temporarily increase quota AND enable Online Archive to long-term solve it.</div>
+    </div>
+    <div class="lbl l-ps">Exchange PowerShell</div>
+    <div class="cmd-block bp"><code class="cmd">Get-MailboxStatistics user@domain.com | Select TotalItemSize,ItemCount,LastLogonTime</code><span class="comment">Current size vs item count. Shows if it's a few huge items or many small</span></div>
+    <div class="cmd-block bp"><code class="cmd">Get-Mailbox user@domain.com | Select ProhibitSendQuota,ProhibitSendReceiveQuota,IssueWarningQuota</code><span class="comment">The three quota thresholds — know which one was hit</span></div>
+    <div class="cmd-block bp"><code class="cmd">Get-MailboxFolderStatistics user@domain.com | Sort-Object FolderSize -Desc | Select -First 10 Name,FolderSize,ItemsInFolder</code><span class="comment">Find which folder is consuming the most space</span></div>
+    <div class="cmd-block bp"><code class="cmd">Set-Mailbox user@domain.com -ProhibitSendReceiveQuota 100GB -ProhibitSendQuota 99GB -IssueWarningQuota 95GB</code><span class="comment">Temporarily increase quota to restore service immediately</span></div>
+    <div class="cmd-block bp"><code class="cmd">Enable-Mailbox user@domain.com -Archive</code><span class="comment">Enable Online Archive (requires E3/E5). Auto-archive policy moves old items</span></div>
+    <div class="gui">🖱 <strong>Check size:</strong> EAC <span class="arr">→</span> Recipients <span class="arr">→</span> Mailboxes <span class="arr">→</span> User <span class="arr">→</span> Mailbox usage widget</div>
+    <div class="gui">🖱 <strong>Increase quota:</strong> EAC <span class="arr">→</span> Mailbox <span class="arr">→</span> Mailbox storage <span class="arr">→</span> Customize quotas</div>
+    <div class="gui">🖱 <strong>Enable archive:</strong> EAC <span class="arr">→</span> Mailbox <span class="arr">→</span> Enable archive</div>
+  </div>
+
+  <div class="card cg">
+    <h3 class="h-g">Email Concepts Quick Reference</h3>
+    <table>
+      <tr><th>Concept</th><th>Definition & Key Details</th></tr>
+      <tr><td class="tp">SPF</td><td>TXT DNS record listing authorized sending IPs. Fail → spam score increase. Softfail (~all) is common, Hardfail (-all) is strict.</td></tr>
+      <tr><td class="tp">DKIM</td><td>Cryptographic signature per email. Verified with public key in DNS. Proves email wasn't modified in transit.</td></tr>
+      <tr><td class="tp">DMARC</td><td>Policy (none/quarantine/reject) applied when SPF or DKIM fails. Sends aggregate reports to admin. Essential to stop spoofing.</td></tr>
+      <tr><td class="tp">Transport Rules</td><td>Evaluated on ALL emails passing through EXO. Priority order matters. Can block, redirect, encrypt, add header, add disclaimer.</td></tr>
+      <tr><td class="tp">Safe Links</td><td>Defender for O365. Rewrites all URLs. Scans at click-time (time-of-click detonation). Logs every URL click per user.</td></tr>
+      <tr><td class="tp">Safe Attachments</td><td>Detonates attachments in sandbox VM. May add 2-5 min delay. Policy: monitor/block/replace/dynamic delivery.</td></tr>
+      <tr><td class="tp">SCL Score</td><td>Spam Confidence Level (-1 to 9). Determined by spam filter analysis. Controls whether email goes to inbox, junk, or quarantine.</td></tr>
+      <tr><td class="tp">Recoverable Items</td><td>Hidden folder users can't see. Holds deleted items for 14-30 days. Counts against quota. Litigation Hold can fill this permanently.</td></tr>
+      <tr><td class="tp">Litigation Hold</td><td>Preserves all mailbox content indefinitely regardless of user deletes. Required for legal/compliance. Expands Recoverable Items size.</td></tr>
+      <tr><td class="tp">Online Archive</td><td>Secondary mailbox, unlimited storage (E3/E5). MRM policy auto-moves items older than X days. Solves mailbox quota issues long-term.</td></tr>
+    </table>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     6. DEFENDER EDR
+═══════════════════════════════════════════ -->
+<div class="sec" id="defender">
+<div class="sec-hdr">
+  <span class="sic">🛡</span>
+  <h2>Microsoft Defender for Endpoint (MDE) — Theory & Operations</h2>
+  <span class="sbadge ht-a">Onboarding · Detections · FP Handling · Performance · Response</span>
+</div>
+
+<div class="g2" style="margin-bottom:14px;">
+  <div class="theory ta">
+    <div class="theory-title" style="color:var(--amber);">📖 What is Microsoft Defender for Endpoint (MDE)?</div>
+    <div class="theory-body">
+      MDE is an enterprise <strong>Endpoint Detection and Response (EDR)</strong> platform. Unlike traditional AV (signature-based reactive), EDR is <strong>behavioral and telemetry-based</strong>. It continuously monitors processes, file writes, network connections, registry changes, and correlates them into <strong>incidents</strong>.<br><br>
+      <strong>Key components:</strong><br>
+      • <em>SENSE service</em> — The agent running on endpoints. Streams telemetry to Microsoft's cloud.<br>
+      • <em>AV (Windows Defender Antivirus)</em> — Signature + ML-based malware detection. Works with or without MDE.<br>
+      • <em>Attack Surface Reduction (ASR)</em> — Rules that block common attack techniques (office macros, process hollowing).<br>
+      • <em>Advanced Hunting</em> — KQL query interface to search 30 days of raw telemetry.
+    </div>
+  </div>
+  <div class="theory ta">
+    <div class="theory-title" style="color:var(--amber);">🔑 MDE Incident Investigation Workflow</div>
+    <div class="theory-body">
+      <strong>Alert → Incident → Investigation:</strong> Individual alerts are grouped into Incidents by Defender's AI. One phishing email can generate 15 alerts, all tied into one incident.<br><br>
+      <strong>Investigation priority:</strong> Start with the incident page — it shows the attack chain, impacted users/devices, evidence. Then use Advanced Hunting to expand scope. Then use Live Response for active forensics on the device.<br><br>
+      <strong>Containment options:</strong> Isolate Device (cuts network, keeps MDE comms), Restrict App Execution (only Microsoft-signed binaries), Run AV Scan, Collect Investigation Package (memory dump + processes + network + events).
+    </div>
+  </div>
+</div>
+
+<div class="g3" style="margin-bottom:14px;">
+  <div class="card ca">
+    <h3 class="h-a">📵 Device Not Appearing in MDE Portal</h3>
+    <div class="scenario">
+      <div class="scenario-hdr"><span class="sc-icon">💻</span><div class="sc-title">Real Scenario</div><span class="sc-badge sca">COMMON</span></div>
+      <div class="scenario-body">IT deploys 50 new laptops using Autopilot. 3 days later, 12 devices still don't appear in MDE. Investigation finds a corporate proxy requires authentication. The SENSE service can't authenticate to the proxy, blocking telemetry upload. Adding MDE URLs to proxy bypass list resolves all 12 devices within an hour.</div>
+    </div>
+    <div class="lbl l-ps">PowerShell / CMD Admin</div>
+    <div class="srow"><span class="snum sa">1</span><div class="scnt">
+      <div class="cmd-block ba"><code class="cmd">Get-Service sense | Select Status,StartType,DisplayName</code><span class="comment">Must be Running + Automatic. If Stopped, check why before starting.</span></div>
+    </div></div>
+    <div class="srow"><span class="snum sa">2</span><div class="scnt">
+      <div class="cmd-block ba"><code class="cmd">Get-EventLog Application -Source "SENSE" -Newest 30 | Select TimeGenerated,EventID,Message</code><span class="comment">Event 5 = onboarding config received. Event 15 = cloud connected. Missing = issue.</span></div>
+    </div></div>
+    <div class="srow"><span class="snum sa">3</span><div class="scnt">
+      <div class="cmd-block ba"><code class="cmd">reg query "HKLM\SOFTWARE\Microsoft\Windows Advanced Threat Protection\Status"</code><span class="comment">OnboardingState=1 = onboarded. OrgId = confirms which tenant it's in.</span></div>
+    </div></div>
+    <div class="srow"><span class="snum sa">4</span><div class="scnt">
+      <div class="cmd-block ba"><code class="cmd">Test-NetConnection winatp-gw-eus.microsoft.com -Port 443
+Test-NetConnection us.vortex-win.data.microsoft.com -Port 443</code><span class="comment">MDE cloud endpoints — failure = proxy/FW blocking. Both must succeed.</span></div>
+    </div></div>
+    <div class="srow"><span class="snum sa">5</span><div class="scnt">
+      <div class="cmd-block ba"><code class="cmd">sc query windefend</code><span class="comment">Windows Defender AV service — MDE requires this running in Passive or Active mode</span></div>
+    </div></div>
+    <div class="gui">🖱 <strong>Download analyzer:</strong> security.microsoft.com <span class="arr">→</span> Settings <span class="arr">→</span> Endpoints <span class="arr">→</span> Onboarding <span class="arr">→</span> Download MDATPClientAnalyzer.zip</div>
+    <div class="gui">🖱 <strong>Re-onboard:</strong> Settings <span class="arr">→</span> Endpoints <span class="arr">→</span> Device management <span class="arr">→</span> Onboarding <span class="arr">→</span> Download package <span class="arr">→</span> Run as Admin → Wait 5-10 min</div>
+    <div class="gui">🖱 <strong>Check device:</strong> security.microsoft.com <span class="arr">→</span> Devices <span class="arr">→</span> Search by name or GUID</div>
+  </div>
+
+  <div class="card cg">
+    <h3 class="h-g">✅ False Positive — Legit File Being Blocked</h3>
+    <div class="scenario">
+      <div class="scenario-hdr"><span class="sc-icon">🔴</span><div class="sc-title">Real Scenario</div><span class="sc-badge sca">COMMON</span></div>
+      <div class="scenario-body">Dev team deploys internal automation tool <code>DataSync.exe</code>. MDE immediately quarantines it as <strong>"HackTool:Win32/RemoteAdmin.A"</strong> because it uses PowerShell remoting and WMI (legitimate use). You create a file hash indicator (Allow) and process exclusion to prevent scanning while confirming legitimacy with the vendor.</div>
+    </div>
+    <div class="lbl l-ps">PowerShell — Investigate First</div>
+    <div class="cmd-block bg"><code class="cmd">Get-MpThreatDetection | Where ThreatName -like "*ThreatName*" | Select ThreatName,Resources,ActionSuccess,DetectionTime</code><span class="comment">Confirm threat name, file path, detection time, action taken</span></div>
+    <div class="cmd-block bg"><code class="cmd">Get-FileHash "C:\Path\To\File.exe" -Algorithm SHA256</code><span class="comment">SHA256 hash — needed for all MDE indicator/exclusion actions</span></div>
+    <div class="cmd-block bg"><code class="cmd">Add-MpPreference -ExclusionPath "C:\LegitApp\"</code><span class="comment">Path exclusion — broad. Prefer hash exclusion when possible.</span></div>
+    <div class="cmd-block bg"><code class="cmd">Add-MpPreference -ExclusionProcess "datasync.exe"</code><span class="comment">Process exclusion — better than path for specific app</span></div>
+    <div class="cmd-block bg"><code class="cmd">Add-MpPreference -ExclusionExtension ".log,.tmp"</code><span class="comment">Extension exclusion — for high-I/O folders only</span></div>
+    <div class="gui">🖱 <strong>Best: Hash indicator:</strong> security.microsoft.com <span class="arr">→</span> Settings <span class="arr">→</span> Endpoints <span class="arr">→</span> Indicators <span class="arr">→</span> File hashes <span class="arr">→</span> Add <span class="arr">→</span> Action: Allow</div>
+    <div class="gui">🖱 <strong>Submit FP:</strong> security.microsoft.com <span class="arr">→</span> Actions &amp; submissions <span class="arr">→</span> Submit to Microsoft <span class="arr">→</span> Choose: Should not have been blocked</div>
+    <div class="gui">🖱 <strong>Restore quarantined file:</strong> security.microsoft.com <span class="arr">→</span> Device <span class="arr">→</span> Action center <span class="arr">→</span> Find quarantine action <span class="arr">→</span> Restore</div>
+  </div>
+
+  <div class="card cr">
+    <h3 class="h-r">⚡ High CPU from MDE Scanning</h3>
+    <div class="scenario">
+      <div class="scenario-hdr"><span class="sc-icon">🔥</span><div class="sc-title">Real Scenario</div><span class="sc-badge sca">MEDIUM</span></div>
+      <div class="scenario-body">SQL Server reports high CPU every night at 2am. Process monitor shows <code>MsMpEng.exe</code> (Defender AV engine) consuming 60% CPU scanning the SQL data directory containing thousands of constantly-written <code>.mdf</code> and <code>.ldf</code> files. Adding SQL-specific path and extension exclusions drops CPU to baseline.</div>
+    </div>
+    <div class="lbl l-ps">PowerShell Admin</div>
+    <div class="cmd-block br"><code class="cmd">Get-MpPreference | Select ScanScheduleDay,ScanScheduleTime,ScanAvgCPULoadFactor,RealTimeScanDirection</code><span class="comment">Check scan schedule, CPU cap, and scan direction settings</span></div>
+    <div class="cmd-block br"><code class="cmd">Set-MpPreference -ScanAvgCPULoadFactor 30</code><span class="comment">Cap CPU usage at 30%. Range 5-100. Lower = slower scan, less impact</span></div>
+    <div class="cmd-block br"><code class="cmd">Set-MpPreference -ScanScheduleDay 7 -ScanScheduleTime 03:00:00</code><span class="comment">Move scheduled scan to 3am Saturday (Day 7). Day 0 = daily.</span></div>
+    <div class="cmd-block br"><code class="cmd">Add-MpPreference -ExclusionPath "C:\SQLData\" -ExclusionExtension ".mdf,.ldf,.ndf"
+Add-MpPreference -ExclusionProcess "sqlservr.exe"</code><span class="comment">SQL-specific exclusions — industry best practice for database servers</span></div>
+    <div class="gui">🖱 <strong>MDE exclusions (centrally):</strong> security.microsoft.com <span class="arr">→</span> Settings <span class="arr">→</span> Endpoints <span class="arr">→</span> Advanced features</div>
+    <div class="gui">🖱 <strong>Intune exclusions:</strong> intune.microsoft.com <span class="arr">→</span> Endpoint security <span class="arr">→</span> Antivirus <span class="arr">→</span> Policy <span class="arr">→</span> Exclusions</div>
+    <div class="div"></div>
+    <h3 class="h-r">📡 Too Many Noisy Alerts</h3>
+    <div class="cmd-block br"><code class="cmd">// Identify noisy detection rule via KQL
+AlertInfo
+| where Timestamp > ago(7d)
+| summarize count() by Title, DetectionSource
+| sort by count_ desc | take 20</code><span class="comment">Find which detection generates most alerts for tuning focus</span></div>
+    <div class="gui">🖱 <strong>Suppress alert:</strong> Open alert <span class="arr">→</span> Manage alert <span class="arr">→</span> Create suppression rule (scope: device/file/process)</div>
+    <div class="gui">🖱 <strong>Alert tuning:</strong> Settings <span class="arr">→</span> Alert tuning <span class="arr">→</span> Add suppression rule with specific conditions</div>
+    <div class="gui">🖱 <strong>Custom detection:</strong> Hunting <span class="arr">→</span> Advanced Hunting <span class="arr">→</span> Build KQL <span class="arr">→</span> Create detection rule <span class="arr">→</span> Fine-tune conditions</div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     7. KQL REFERENCE
+═══════════════════════════════════════════ -->
+<div class="sec" id="kql">
+<div class="sec-hdr">
+  <span class="sic">🔍</span>
+  <h2>KQL — Kusto Query Language for Security Investigations</h2>
+  <span class="sbadge ht-pk">MDE · Sentinel · Advanced Hunting · Log Analytics</span>
+</div>
+
+<div class="g2" style="margin-bottom:14px;">
+  <div class="theory tpk">
+    <div class="theory-title" style="color:var(--pink);">📖 KQL — What It Is and Why It Matters</div>
+    <div class="theory-body">
+      KQL (Kusto Query Language) is Microsoft's query language for searching large datasets in <strong>Microsoft Sentinel, Microsoft Defender for Endpoint Advanced Hunting, Log Analytics, and Azure Monitor</strong>.<br><br>
+      Think of it as SQL for security telemetry. You have <strong>tables</strong> (DeviceProcessEvents, SigninLogs, AlertInfo, etc.) and you <strong>pipe</strong> data through operators: <code>where</code> (filter), <code>summarize</code> (aggregate), <code>project</code> (select columns), <code>join</code> (combine tables), <code>sort</code> (order results).<br><br>
+      <strong>Data retention:</strong> MDE Advanced Hunting = 30 days. Sentinel = configurable (90d-2yr). Start narrow (specific user/device/time) then expand scope.
+    </div>
+  </div>
+  <div class="theory tpk">
+    <div class="theory-title" style="color:var(--pink);">🔑 KQL Syntax Cheat Sheet</div>
+    <div class="theory-body">
+      <code>TableName | where Column == "value"</code> — exact match<br>
+      <code>| where Column has "partial"</code> — contains substring<br>
+      <code>| where Column has_any ("a","b","c")</code> — contains any<br>
+      <code>| where Column matches regex @"pattern"</code> — regex<br>
+      <code>| where Timestamp > ago(24h)</code> — time filter<br>
+      <code>| summarize count() by Column</code> — count grouped<br>
+      <code>| summarize make_set(Column)</code> — unique values<br>
+      <code>| project Col1, Col2</code> — select columns<br>
+      <code>| extend NewCol = Column1 + Column2</code> — add column<br>
+      <code>| sort by Column desc | take 20</code> — top 20<br>
+      <code>| join kind=inner Table2 on $left.Col == $right.Col</code> — join tables
+    </div>
+  </div>
+</div>
+
+<div class="g2">
+  <div class="card cpk">
+    <h3 class="h-pk">🔍 MDE Advanced Hunting — Essential Queries</h3>
+    <div class="lbl l-kql">MDE Advanced Hunting — security.microsoft.com</div>
+    <div class="cmd-block bpk"><code class="cmd">// 🔴 Processes run from Temp/AppData (malware indicator)
+DeviceProcessEvents
+| where Timestamp > ago(24h)
+| where FolderPath has_any ("\\Temp\\","\\AppData\\","\\Downloads\\")
+| project Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine, InitiatingProcessFileName
+| sort by Timestamp desc</code><span class="comment">Malware almost always runs from user-writable temp locations</span></div>
+    <div class="cmd-block bpk"><code class="cmd">// 🔴 PowerShell encoded commands (malware obfuscation)
+DeviceProcessEvents
+| where FileName =~ "powershell.exe"
+| where ProcessCommandLine has_any ("-enc","-EncodedCommand","-ec")
+| project Timestamp, DeviceName, AccountName, ProcessCommandLine
+| sort by Timestamp desc</code><span class="comment">Encoded PS = obfuscated code. Common in malware loaders and attack frameworks</span></div>
+    <div class="cmd-block bpk"><code class="cmd">// 🟠 Scheduled tasks created (persistence)
+DeviceEvents
+| where ActionType == "ScheduledTaskCreated"
+| extend TaskName = tostring(parse_json(AdditionalFields).TaskName)
+| extend TaskContent = tostring(parse_json(AdditionalFields).TaskContent)
+| project Timestamp, DeviceName, AccountName, TaskName, TaskContent
+| sort by Timestamp desc</code><span class="comment">Attackers create scheduled tasks for persistence immediately after compromise</span></div>
+    <div class="cmd-block bpk"><code class="cmd">// 🔴 Shadow copy deletion (pre-ransomware)
+DeviceProcessEvents
+| where ProcessCommandLine has_any ("vssadmin delete","wbadmin delete","bcdedit /set","wmic shadowcopy delete")
+| project Timestamp, DeviceName, AccountName, ProcessCommandLine
+| sort by Timestamp desc</code><span class="comment">Shadow copy deletion = imminent ransomware. ISOLATE immediately if found</span></div>
+    <div class="cmd-block bpk"><code class="cmd">// 🟡 Lateral movement via SMB (port 445)
+DeviceNetworkEvents
+| where RemotePort == 445 and ActionType == "ConnectionSuccess"
+| where LocalIP != RemoteIP
+| summarize ConnectionCount=count(), UniqueTargets=dcount(RemoteIP) by DeviceName, AccountName
+| where UniqueTargets > 5
+| sort by UniqueTargets desc</code><span class="comment">One device connecting to many SMB targets = worm or lateral movement</span></div>
+    <div class="cmd-block bpk"><code class="cmd">// 🟡 Outbound connections to rare external IPs (C2 detection)
+DeviceNetworkEvents
+| where RemoteIPType == "Public" and ActionType == "ConnectionSuccess"
+| where Timestamp > ago(7d)
+| summarize count() by RemoteIP, DeviceName, RemotePort
+| where count_ < 3
+| sort by count_ asc</code><span class="comment">Very few connections to a public IP = unusual. Rare = potentially C2</span></div>
+    <div class="cmd-block bpk"><code class="cmd">// 🔵 Alert summary last 24 hours
+AlertInfo
+| where Timestamp > ago(24h)
+| summarize AlertCount=count() by Title, Severity, Category
+| sort by AlertCount desc</code><span class="comment">Daily SOC handoff query — scope and prioritize all active alerts</span></div>
+  </div>
+
+  <div class="card cpk">
+    <h3 class="h-pk">🔍 Sentinel / Azure AD / Sign-in Queries</h3>
+    <div class="lbl l-kql">Microsoft Sentinel — Log Analytics Workspace</div>
+    <div class="cmd-block bpk"><code class="cmd">// 🔴 Sign-ins from multiple countries (impossible travel)
+SigninLogs
+| where TimeGenerated > ago(7d)
+| summarize Countries=make_set(Location), SigninCount=count() by UserPrincipalName
+| where array_length(Countries) > 2
+| sort by SigninCount desc</code><span class="comment">User signing in from 3+ countries = impossible travel or shared creds</span></div>
+    <div class="cmd-block bpk"><code class="cmd">// 🔴 Failed logins followed by success (brute force success)
+let Failed = SigninLogs | where ResultType != 0 | project UserPrincipalName, IPAddress, TimeGenerated;
+let Success = SigninLogs | where ResultType == 0 | project UserPrincipalName, IPAddress, SuccessTime=TimeGenerated;
+Failed
+| join kind=inner Success on UserPrincipalName
+| where SuccessTime between (TimeGenerated .. (TimeGenerated + 1h))
+| project UserPrincipalName, IPAddress, TimeGenerated, SuccessTime</code><span class="comment">Brute force leading to successful login in same hour from same IP</span></div>
+    <div class="cmd-block bpk"><code class="cmd">// 🟠 MFA failures (MFA fatigue / push bombing)
+SigninLogs
+| where TimeGenerated > ago(24h)
+| where ResultType == 500121 // MFA required but not satisfied
+| summarize MFAFailures=count() by UserPrincipalName, IPAddress
+| where MFAFailures > 10
+| sort by MFAFailures desc</code><span class="comment">&gt;10 MFA fails per user in 24h = MFA fatigue attack. Disable push notifications.</span></div>
+    <div class="cmd-block bpk"><code class="cmd">// 🟡 Azure resource deletions (destructive actions)
+AzureActivity
+| where TimeGenerated > ago(24h)
+| where OperationNameValue endswith "delete"
+| where ActivityStatusValue == "Success"
+| project TimeGenerated, Caller, OperationNameValue, ResourceGroup, Resource=tostring(Properties.resource)
+| sort by TimeGenerated desc</code><span class="comment">Track ALL successful delete operations across your Azure environment</span></div>
+    <div class="cmd-block bpk"><code class="cmd">// 🔴 Phishing URL clicks (Safe Links telemetry)
+UrlClickEvents
+| where TimeGenerated > ago(7d)
+| where ThreatTypes has_any ("Phish","Malware")
+| where IsClickedThrough == true
+| project TimeGenerated, AccountUpn, Url, IPAddress, NetworkMessageId
+| sort by TimeGenerated desc</code><span class="comment">Users who actually clicked through phishing links despite Safe Links warning</span></div>
+    <div class="cmd-block bpk"><code class="cmd">// 🟡 Inbox rules created (BEC/compromise indicator)
+OfficeActivity
+| where TimeGenerated > ago(24h)
+| where Operation == "New-InboxRule"
+| where Parameters has_any ("DeleteMessage","ForwardTo","MoveToFolder")
+| project TimeGenerated, UserId, Parameters
+| sort by TimeGenerated desc</code><span class="comment">Attackers create inbox rules immediately after compromise to hide their activity</span></div>
+    <div class="cmd-block bpk"><code class="cmd">// 🔵 New admin account creations
+AuditLogs
+| where TimeGenerated > ago(7d)
+| where OperationName == "Add member to role"
+| where TargetResources[0].modifiedProperties[?(@.displayName=="Role.DisplayName")].newValue has_any ("Global Administrator","Security Administrator","Exchange Administrator")
+| project TimeGenerated, InitiatedBy=tostring(InitiatedBy.user.userPrincipalName), NewAdmin=tostring(TargetResources[0].userPrincipalName), Role=tostring(TargetResources[0].modifiedProperties[0].newValue)
+| sort by TimeGenerated desc</code><span class="comment">Detect unauthorized admin role assignments — critical privilege escalation detection</span></div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     8. REAL SCENARIOS
+═══════════════════════════════════════════ -->
+<div class="sec" id="scenarios">
+<div class="sec-hdr">
+  <span class="sic">⚡</span>
+  <h2>Real-World Incident Playbooks — Full Response Procedures</h2>
+  <span class="sbadge ht-pk">Account Compromise · Ransomware · BEC · Malware · Data Exfil</span>
+</div>
+
+<div class="g2" style="margin-bottom:14px;">
+  <!-- SCENARIO 1 -->
+  <div class="card cr" style="background:linear-gradient(135deg,var(--s1) 0%,var(--s2) 100%);">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+      <span class="sc-badge scr" style="font-size:10px;padding:3px 10px;">P1 CRITICAL</span>
+      <div style="font-family:'Syne',sans-serif;font-size:15px;font-weight:800;">🔐 Scenario 1: Account Compromise</div>
+    </div>
+    <div class="theory tr" style="margin-bottom:12px;">
+      <div class="theory-title" style="color:var(--red);">Situation</div>
+      <div class="theory-body">Azure AD risk alert fires: <strong>"Impossible travel detected."</strong> User signed into M365 from London at 9:14am, then from Brazil at 9:41am (27 minutes, physically impossible). User is a Sales VP with Global Admin delegated access. They're currently on a call in the London office.</div>
+    </div>
+    <div class="lbl l-gui">Investigation &amp; Response — In Order</div>
+    <div class="srow"><span class="snum sr">1</span><div class="scnt">
+      <div class="gui">🖱 <strong>Review sign-in:</strong> Azure AD <span class="arr">→</span> Sign-in logs <span class="arr">→</span> Filter user <span class="arr">→</span> Click Brazil login → Note IP, device, MFA result</div>
+    </div></div>
+    <div class="srow"><span class="snum sr">2</span><div class="scnt">
+      <div class="lbl l-kql">KQL — Sentinel</div>
+      <div class="cmd-block br"><code class="cmd">SigninLogs
+| where UserPrincipalName == "vp.sales@company.com"
+| where TimeGenerated > ago(7d)
+| project TimeGenerated, IPAddress, Location, ResultType, DeviceDetail, ConditionalAccessStatus
+| sort by TimeGenerated desc</code><span class="comment">Full 7-day sign-in timeline — spot all anomalies</span></div>
+    </div></div>
+    <div class="srow"><span class="snum sr">3</span><div class="scnt">
+      <div class="lbl l-ps">PowerShell — IMMEDIATE</div>
+      <div class="cmd-block br"><code class="cmd">Revoke-AzureADUserAllRefreshToken -ObjectId [UserObjectId]</code><span class="comment">Kill ALL sessions NOW. Attacker loses access. Do this before anything else.</span></div>
+    </div></div>
+    <div class="srow"><span class="snum sr">4</span><div class="scnt">
+      <div class="cmd-block br"><code class="cmd">// Check what attacker did with admin access
+AuditLogs
+| where InitiatedBy.user.userPrincipalName == "vp.sales@company.com"
+| where TimeGenerated between (datetime(9:40am) .. datetime(9:50am))
+| project TimeGenerated, OperationName, TargetResources, Result
+| sort by TimeGenerated asc</code><span class="comment">Find exactly what actions the attacker performed during the 27-minute window</span></div>
+    </div></div>
+    <div class="srow"><span class="snum sr">5</span><div class="scnt">
+      <div class="cmd-block br"><code class="cmd">// Check for inbox rules (attacker persistence)
+Get-InboxRule -Mailbox vpsales@company.com | Select Name,Enabled,ForwardTo,DeleteMessage,MoveToFolder</code><span class="comment">Remove any rules that forward email externally or delete replies</span></div>
+    </div></div>
+    <div class="srow"><span class="snum sr">6</span><div class="scnt">
+      <div class="cmd-block br"><code class="cmd">// Check if attacker added new admin accounts
+Get-MsolRoleMember -RoleObjectId [GlobalAdminRoleId]</code><span class="comment">Verify no backdoor admin accounts were created during the window</span></div>
+    </div></div>
+    <div class="srow"><span class="snum sr">7</span><div class="scnt">
+      <div class="cmd-block br"><code class="cmd">// Reset password (coordinate with user via phone)
+Set-ADAccountPassword -Identity vpsales -Reset -NewPassword (ConvertTo-SecureString "TempP@ss2024!" -AsPlainText -Force)
+Set-MsolUserPassword -UserPrincipalName vpsales@company.com -NewPassword "TempP@ss2024!" -ForceChangePassword $true</code><span class="comment">Reset AD + M365 password. Force change on next login.</span></div>
+    </div></div>
+    <div class="gui">🖱 <strong>Remove Global Admin:</strong> Azure AD <span class="arr">→</span> Users <span class="arr">→</span> User <span class="arr">→</span> Assigned roles <span class="arr">→</span> Remove Global Admin role temporarily</div>
+    <div class="gui">🖱 <strong>Enable MFA enforcement:</strong> CA <span class="arr">→</span> Create/update policy requiring MFA for ALL users especially admins</div>
+  </div>
+
+  <!-- SCENARIO 2 -->
+  <div class="card cr" style="background:linear-gradient(135deg,var(--s1) 0%,var(--s2) 100%);">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+      <span class="sc-badge scr" style="font-size:10px;padding:3px 10px;">P1 EMERGENCY</span>
+      <div style="font-family:'Syne',sans-serif;font-size:15px;font-weight:800;">☠️ Scenario 2: Active Ransomware</div>
+    </div>
+    <div class="theory tr" style="margin-bottom:12px;">
+      <div class="theory-title" style="color:var(--red);">Situation</div>
+      <div class="theory-body">3:47am — MDE fires <strong>100+ alerts</strong>: "Mass file modification detected," "Suspicious process created encrypted files," "Shadow copy deletion via vssadmin." The file server share now has files renamed to <code>.BlackCat</code>. 8 endpoints in the finance VLAN are affected. Users arrive in 3 hours.</div>
+    </div>
+    <div class="lbl l-gui">Containment First — Then Investigate</div>
+    <div class="srow"><span class="snum sr">1</span><div class="scnt">
+      <div class="gui">🖱 <strong>ISOLATE ALL affected devices:</strong> security.microsoft.com <span class="arr">→</span> Devices <span class="arr">→</span> Select each affected device <span class="arr">→</span> Actions <span class="arr">→</span> Isolate device</div>
+    </div></div>
+    <div class="srow"><span class="snum sr">2</span><div class="scnt">
+      <div class="lbl l-kql">KQL — Find Patient Zero</div>
+      <div class="cmd-block br"><code class="cmd">DeviceProcessEvents
+| where ProcessCommandLine has_any ("vssadmin delete","wbadmin delete catalog","bcdedit /set recoveryenabled no")
+| summarize min(Timestamp) by DeviceName, AccountName, ProcessCommandLine
+| sort by min_Timestamp asc
+| take 5</code><span class="comment">First device to delete shadow copies = Patient Zero (infection source)</span></div>
+    </div></div>
+    <div class="srow"><span class="snum sr">3</span><div class="scnt">
+      <div class="cmd-block br"><code class="cmd">// Find encryption scope
+DeviceFileEvents
+| where FileName endswith ".BlackCat" or FileName has "README"
+| summarize FileCount=count() by DeviceName
+| sort by FileCount desc</code><span class="comment">Which devices have how many encrypted files — scope of damage</span></div>
+    </div></div>
+    <div class="srow"><span class="snum sr">4</span><div class="scnt">
+      <div class="cmd-block br"><code class="cmd">// Trace initial infection vector on Patient Zero
+DeviceProcessEvents
+| where DeviceName == "FINANCE-PC-04"
+| where Timestamp between (datetime(2024-01-15T02:00:00) .. datetime(2024-01-15T03:47:00))
+| project Timestamp, FileName, ProcessCommandLine, InitiatingProcessFileName, AccountName
+| sort by Timestamp asc</code><span class="comment">Build process tree from patient zero to find initial access (phishing/exploit/RDP brute)</span></div>
+    </div></div>
+    <div class="srow"><span class="snum sr">5</span><div class="scnt">
+      <div class="cmd-block br"><code class="cmd">// Check lateral movement path
+DeviceNetworkEvents
+| where DeviceName == "FINANCE-PC-04"
+| where RemotePort == 445 and ActionType == "ConnectionSuccess"
+| where Timestamp between (datetime(02:00:00) .. datetime(03:47:00))
+| project Timestamp, RemoteIP, RemoteDeviceName
+| sort by Timestamp asc</code><span class="comment">Shows exactly which machines were accessed and in what order</span></div>
+    </div></div>
+    <div class="srow"><span class="snum sr">6</span><div class="scnt">
+      <div class="gui">🖱 <strong>Collect forensics:</strong> Isolated device <span class="arr">→</span> Actions <span class="arr">→</span> Collect investigation package (memory, processes, network, events)</div>
+    </div></div>
+    <div class="srow"><span class="snum sr">7</span><div class="scnt">
+      <div class="gui">🖱 <strong>Check backup integrity BEFORE restoring</strong> — verify backup server NOT affected. Ransomware targets backup systems first.</div>
+    </div></div>
+    <div class="alert ar" style="margin-top:10px;"><span class="alert-i">🚨</span><div><strong>Escalate:</strong> Engage Microsoft DART (Detection &amp; Response Team) via Premier/Unified Support. They deploy within hours for active ransomware incidents.</div></div>
+  </div>
+</div>
+
+<div class="g3">
+  <!-- SCENARIO 3 -->
+  <div class="card ca" style="background:linear-gradient(135deg,var(--s1) 0%,var(--s2) 100%);">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+      <span class="sc-badge sca" style="font-size:10px;padding:3px 10px;">HIGH PRIORITY</span>
+      <div style="font-family:'Syne',sans-serif;font-size:14px;font-weight:800;">💸 Scenario 3: BEC (Business Email Compromise)</div>
+    </div>
+    <div class="theory ta" style="margin-bottom:10px;">
+      <div class="theory-body">CFO's EA gets an email appearing to be from the CFO: <strong>"Please process a wire transfer of $147,000 to vendor ID 9938-B before EOD."</strong> The email is from <code>cfo-name@companyy.com</code> (extra 'y'). The EA almost processed it. You need to investigate scope and block the attack.</div>
+    </div>
+    <div class="lbl l-cmd">DNS + Message Analysis</div>
+    <div class="cmd-block ba"><code class="cmd">// Check if lookalike domain is registered
+nslookup companyy.com
+// Registered = active threat. Record it for block list and brand protection</code></div>
+    <div class="lbl l-ps">Exchange PowerShell</div>
+    <div class="cmd-block ba"><code class="cmd">// Message trace to find all recipients
+// admin.exchange.microsoft.com → Message Trace → Search by sender domain: companyy.com</code><span class="comment">How many employees got this email? Find all targets of this campaign</span></div>
+    <div class="cmd-block ba"><code class="cmd">// Check for inbox rules on CFO's actual account
+Get-InboxRule -Mailbox cfo@company.com | Select Name,ForwardTo,DeleteMessage</code><span class="comment">BEC attackers often compromised the real CFO account first to observe patterns</span></div>
+    <div class="cmd-block ba"><code class="cmd">// Block lookalike domain
+// security.microsoft.com → Tenant Allow/Block Lists → Domains → Add: companyy.com → Block</code></div>
+    <div class="gui">🖱 <strong>Email auth check:</strong> View email headers <span class="arr">→</span> Check SPF=fail, DKIM=none for companyy.com</div>
+    <div class="gui">🖱 <strong>Anti-spoofing:</strong> security.microsoft.com <span class="arr">→</span> Anti-phishing policy <span class="arr">→</span> Enable impersonation protection for C-suite accounts</div>
+  </div>
+
+  <!-- SCENARIO 4 -->
+  <div class="card ca" style="background:linear-gradient(135deg,var(--s1) 0%,var(--s2) 100%);">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+      <span class="sc-badge sca" style="font-size:10px;padding:3px 10px;">HIGH PRIORITY</span>
+      <div style="font-family:'Syne',sans-serif;font-size:14px;font-weight:800;">📤 Scenario 4: Data Exfiltration</div>
+    </div>
+    <div class="theory ta" style="margin-bottom:10px;">
+      <div class="theory-body">DLP alert: Employee downloaded <strong>8,000 files (2.3GB)</strong> from SharePoint in 45 minutes. Patterns match their full client database, contracts folder, and pricing documents. Their last day is tomorrow. They haven't uploaded to any external storage yet — you have a small window.</div>
+    </div>
+    <div class="lbl l-kql">KQL — Scope &amp; Evidence</div>
+    <div class="cmd-block ba"><code class="cmd">// SharePoint mass download detection
+OfficeActivity
+| where TimeGenerated > ago(2h)
+| where UserId == "employee@company.com"
+| where Operation in ("FileDownloaded","FileCopied","FileAccessed")
+| summarize FileCount=count(), TotalBytes=sum(toint(OfficeObjectId)) by UserId, ClientIP
+| sort by FileCount desc</code><span class="comment">Quantify scope: how many files, from which IP (was it personal device?)</span></div>
+    <div class="cmd-block ba"><code class="cmd">// Check for USB/removable media usage
+DeviceEvents
+| where DeviceName == "EMPLOYEE-PC-NAME"
+| where ActionType == "UsbDriveMount"
+| project Timestamp, DeviceName, AdditionalFields
+| sort by Timestamp desc</code><span class="comment">USB mount events — did they copy to external drive?</span></div>
+    <div class="cmd-block ba"><code class="cmd">// Unusual outbound data transfer
+DeviceNetworkEvents
+| where DeviceName == "EMPLOYEE-PC-NAME"
+| where Timestamp > ago(4h)
+| where SentBytes > 1000000
+| project Timestamp, RemoteIP, RemoteUrl, SentBytes
+| sort by SentBytes desc</code><span class="comment">Did they upload to personal cloud storage (Dropbox, Google Drive, WeTransfer)?</span></div>
+    <div class="gui">🖱 <strong>DLP alerts:</strong> compliance.microsoft.com <span class="arr">→</span> Data loss prevention <span class="arr">→</span> Alerts</div>
+    <div class="gui">🖱 <strong>Audit search:</strong> compliance.microsoft.com <span class="arr">→</span> Audit <span class="arr">→</span> Search by user/operation/date</div>
+  </div>
+
+  <!-- SCENARIO 5 -->
+  <div class="card cb" style="background:linear-gradient(135deg,var(--s1) 0%,var(--s2) 100%);">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+      <span class="sc-badge scb" style="font-size:10px;padding:3px 10px;">MEDIUM</span>
+      <div style="font-family:'Syne',sans-serif;font-size:14px;font-weight:800;">🦠 Scenario 5: Malware Triage</div>
+    </div>
+    <div class="theory tb" style="margin-bottom:10px;">
+      <div class="theory-body">Defender alert: <strong>"Suspicious PowerShell execution."</strong> Process tree shows: Word.exe → powershell.exe -enc [base64] → mshta.exe → HTTP connection to 185.220.x.x:8080. Classic macro-delivered malware. User opened an email attachment 20 minutes ago.</div>
+    </div>
+    <div class="lbl l-ps">Triage Commands</div>
+    <div class="cmd-block bb"><code class="cmd">// Decode the base64 payload to understand what it does
+[System.Text.Encoding]::Unicode.GetString([System.Convert]::FromBase64String("[base64_string]"))</code><span class="comment">Decode to understand payload — shows download URL or next stage</span></div>
+    <div class="cmd-block bb"><code class="cmd">// Hash the dropped files
+Get-FileHash "C:\Users\user\AppData\Roaming\*.exe" -Algorithm SHA256</code><span class="comment">Submit hashes to VirusTotal → confirm if known malware family</span></div>
+    <div class="cmd-block bb"><code class="cmd">// Check persistence established
+Get-ItemProperty HKCU:\Software\Microsoft\Windows\CurrentVersion\Run
+Get-ScheduledTask | Where TaskPath -ne "\" | Where State -ne "Disabled"</code></div>
+    <div class="cmd-block bb"><code class="cmd">// Live Response via MDE — run without touching the machine
+// MDE Portal → Device → Actions → Live Response
+// In session: processes, connections, getfile malware.exe, run script</code></div>
+    <div class="gui">🖱 <strong>Incident page:</strong> security.microsoft.com <span class="arr">→</span> Incidents <span class="arr">→</span> Click incident <span class="arr">→</span> View attack story/graph</div>
+    <div class="gui">🖱 <strong>Isolate:</strong> Device page <span class="arr">→</span> Actions <span class="arr">→</span> Isolate device (immediately if active C2)</div>
+    <div class="gui">🖱 <strong>Remediate:</strong> Device <span class="arr">→</span> Actions <span class="arr">→</span> Run antivirus scan + Initiate automated investigation</div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     QUICK REFERENCE MATRIX
+═══════════════════════════════════════════ -->
+<div class="sec">
+<div class="sec-hdr">
+  <span class="sic">📋</span>
+  <h2>Quick Reference — Decision Matrix & Escalation Guide</h2>
+  <span class="sbadge ht-g">Symptom → Root Cause → Fix → Tool</span>
+</div>
+
+<div class="g2">
+  <div class="card cb">
+    <h3 class="h-b">Symptom → Root Cause → First Command → GUI Path</h3>
+    <table>
+      <tr><th>Symptom</th><th>Root Cause</th><th>First Command</th><th>GUI Path</th></tr>
+      <tr><td class="tb">169.254.x.x IP</td><td>DHCP failed/exhausted</td><td><code>ipconfig /release && /renew</code></td><td>Settings → Network → Disable/Enable adapter</td></tr>
+      <tr><td class="tb">Ping works, DNS fails</td><td>DNS cache stale/server down</td><td><code>ipconfig /flushdns</code></td><td>NIC → Properties → IPv4 → DNS servers</td></tr>
+      <tr><td class="tb">Port times out</td><td>FW/NSG/service not listening</td><td><code>Test-NetConnection host -Port X</code></td><td>Windows FW → Advanced → Inbound Rules</td></tr>
+      <tr><td class="tb">Account locks every N min</td><td>Saved credential/old session</td><td><code>Get-EventLog Security -Id 4740</code></td><td>Control Panel → Credential Manager → Clean</td></tr>
+      <tr><td class="tb">High CPU svchost</td><td>Hidden service / WU</td><td><code>tasklist /svc | findstr [PID]</code></td><td>Task Manager → Services tab → Right-click → Go to service</td></tr>
+      <tr><td class="tb">WU fails 0x80070057</td><td>Corrupted SoftwareDistribution</td><td>WU Reset procedure (8 steps)</td><td>Settings → Windows Update → Troubleshoot</td></tr>
+      <tr><td class="tb">BSOD daily</td><td>Bad driver, corrupt system file</td><td><code>dir C:\Windows\Minidump</code></td><td>Event Viewer → System → Critical/Error</td></tr>
+      <tr><td class="tb">Service won't start (1069)</td><td>Service account password changed</td><td><code>sc qc ServiceName</code></td><td>services.msc → Properties → Log On → Update password</td></tr>
+      <tr><td class="tb">Linux service failed</td><td>Config syntax / dependency</td><td><code>journalctl -u service -n 50</code></td><td>N/A — CLI only</td></tr>
+      <tr><td class="tb">Disk full (inodes OK)</td><td>Large log file / temp / dump</td><td><code>du -sh /* | sort -rh | head</code></td><td>N/A — CLI only</td></tr>
+      <tr><td class="tb">Email NDR 5.1.1</td><td>Recipient mailbox doesn't exist</td><td>Message Trace → verify mailbox</td><td>EAC → Recipients → Mailboxes → Search</td></tr>
+      <tr><td class="tb">Email goes to junk</td><td>SPF/DKIM fail, high SCL</td><td><code>nslookup -type=TXT domain.com</code></td><td>security.microsoft.com → Anti-spam policies</td></tr>
+      <tr><td class="tb">Azure VM unreachable</td><td>NSG missing rule / VM off</td><td><code>az vm show --query powerState</code></td><td>VM → Networking → Inbound rules</td></tr>
+      <tr><td class="tb">Azure auth denied</td><td>RBAC missing / CA blocking</td><td><code>az role assignment list</code></td><td>Azure AD → Sign-in logs → CA tab</td></tr>
+      <tr><td class="tb">MDE device missing</td><td>SENSE stopped / proxy blocking</td><td><code>Get-Service sense</code></td><td>security.microsoft.com → Devices → Search</td></tr>
+    </table>
+  </div>
+
+  <div class="card cg">
+    <h3 class="h-g">CyberDefender Mindset — Communication & Escalation</h3>
+    <table>
+      <tr><th>Situation</th><th>Right Response</th></tr>
+      <tr><td class="tg">Active ransomware</td><td>Isolate ALL devices NOW → escalate P1 bridge → notify CISO/management immediately → engage DART</td></tr>
+      <tr><td class="tg">Suspected compromise</td><td>Revoke sessions first → investigate second → don't alert attacker with obvious changes all at once</td></tr>
+      <tr><td class="tg">Customer calling exec</td><td>Status update every 30 min. "I don't know" = acceptable. "I'll find out by X" = required commitment</td></tr>
+      <tr><td class="tg">Found product bug</td><td>Document reproduction steps + collect logs/traces + file ICM + report via feedback portal</td></tr>
+      <tr><td class="tg">Before making changes</td><td>Document current state → get auth → ONE change at a time → test → document result → rollback plan</td></tr>
+      <tr><td class="tg">Post-incident</td><td>Root Cause Analysis → Prevention steps → Knowledge base article → Share with team</td></tr>
+    </table>
+
+    <div style="margin-top:14px;">
+      <h3 class="h-g">🏆 Role-Specific Certifications</h3>
+      <table>
+        <tr><th>Cert</th><th>Focus</th><th>Priority</th></tr>
+        <tr><td><code>SC-200</code></td><td>MS Security Operations Analyst — direct role match</td><td class="tg">⭐⭐⭐ Critical</td></tr>
+        <tr><td><code>AZ-900</code></td><td>Azure Fundamentals baseline</td><td class="tg">⭐⭐⭐ Required</td></tr>
+        <tr><td><code>Security+</code></td><td>CompTIA — general security baseline</td><td class="tg">⭐⭐⭐ Required</td></tr>
+        <tr><td><code>AZ-500</code></td><td>Azure Security Engineer</td><td class="tb">⭐⭐ High</td></tr>
+        <tr><td><code>MS-500</code></td><td>M365 Security Administrator</td><td class="tb">⭐⭐ High</td></tr>
+        <tr><td><code>BTL1/BTL2</code></td><td>Blue Team Labs — SOC practical skills</td><td class="tb">⭐⭐ High</td></tr>
+        <tr><td><code>GSEC/GCED</code></td><td>GIAC — advanced security</td><td class="tm">⭐ Preferred</td></tr>
+        <tr><td><code>CISSP</code></td><td>Leadership-level security</td><td class="tm">⭐ Long-term</td></tr>
+        <tr><td><code>ISC2 CC</code></td><td>Entry-level, fast to achieve</td><td class="tm">⭐ Starter</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- FOOTER -->
+<div style="text-align:center;padding:32px 0 20px;border-top:1px solid var(--border);color:var(--muted);">
+  <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:16px;color:var(--accent);margin-bottom:8px;">🛡 CyberDefender PRO Master Cheat Sheet</div>
+  <div style="font-size:11px;color:var(--muted2);">Theory · Definitions · Real Scenarios · CLI · PowerShell · Terminal · GUI Paths</div>
+  <div style="margin-top:10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+    <span class="htag ht-r">#CyberDefender</span>
+    <span class="htag ht-b">Microsoft Security</span>
+    <span class="htag ht-g">Enterprise Support</span>
+    <span class="htag ht-p">MDE · Sentinel</span>
+    <span class="htag ht-a">SC-200 Ready</span>
+  </div>
+</div>
+
+</div><!-- /wrap -->
+</body>
+</html>
